@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://advogadozambrano.com.br/sitemap.xml
