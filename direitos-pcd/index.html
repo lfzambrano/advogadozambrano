@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pessoa com Deficiência e INSS | Leandro Zambrano Advogado</title>
+  <meta name="description" content="O que a lei prevê para a pessoa com deficiência no INSS: aposentadoria da LC 142/2013, BPC/LOAS e auxílio-inclusão. Perguntas para organizar a sua situação antes de falar com o escritório.">
+  <style>
+    :root {
+      --bg: #faf8f3; --card: #ffffff; --ink: #1d2226; --muted: #575c63; --line: #e4ded1;
+      --blue: #1d2226; --blue2: #3a4047; --green: #7a6230; --green2: #b89a57;
+      --soft: #f3efe6; --greenbg: #f4ecd9; --yellow: #b47d0a; --yellowbg: #fff8e1;
+      --red: #b13a2e; --redbg: #fde8e5;
+      --shadow: 0 20px 50px rgba(29, 34, 38, 0.12); --radius: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 10% 0%, rgba(29, 34, 38, 0.06), transparent 40rem), linear-gradient(145deg, #fdfcf8, var(--bg));
+      color: var(--ink); line-height: 1.6; min-height: 100vh; padding: 20px 0 30px;
+    }
+    .wrap { width: min(680px, calc(100% - 24px)); margin: auto; }
+    .box { background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); margin-bottom: 16px; }
+
+    /* HEADER */
+    .header { text-align: center; padding: 16px 16px 12px; }
+    .header .logo { font-size: 1rem; font-weight: 800; color: var(--blue); }
+    .header .logo span { color: var(--green); }
+    .header .oab { font-size: .65rem; color: var(--muted); font-weight: 500; }
+    .header .badge { display: inline-block; background: var(--greenbg); color: var(--green); font-size: .6rem; font-weight: 700; padding: 2px 12px; border-radius: 20px; letter-spacing: .05em; text-transform: uppercase; margin-top: 2px; }
+
+    /* HERO */
+    .hero { text-align: center; padding: 28px 20px 22px; }
+    .hero .icon { font-size: 2.8rem; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(1.45rem, 4vw, 2.1rem); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 10px; }
+    .hero h1 .highlight { color: var(--green); }
+    .hero .sub { font-size: 1.02rem; color: var(--muted); max-width: 520px; margin: 0 auto 6px; }
+    .disclaimer { font-size: .72rem; color: var(--muted); background: var(--soft); padding: 8px 14px; border-radius: 10px; margin: 12px auto 0; max-width: 520px; }
+
+    /* VOCÊ SABIA (cartões que viram) */
+    .sabia { padding: 18px 18px 20px; }
+    .sabia h2 { font-size: 1rem; text-align: center; margin-bottom: 4px; }
+    .sabia .hint { font-size: .75rem; color: var(--muted); text-align: center; margin-bottom: 12px; }
+    .flips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .flip { perspective: 900px; height: 190px; cursor: pointer; border: 0; background: none; font: inherit; color: inherit; padding: 0; }
+    .flip .inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+    .flip.on .inner { transform: rotateY(180deg); }
+    .flip .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid var(--line); }
+    .flip .front { background: linear-gradient(160deg, var(--blue), var(--blue2)); color: #fff; }
+    .flip .front .n { font-size: 1.7rem; font-weight: 800; line-height: 1.05; margin-bottom: 6px; }
+    .flip .front .t { font-size: .78rem; opacity: .9; }
+    .flip .front .tap { font-size: .62rem; opacity: .65; margin-top: 10px; text-transform: uppercase; letter-spacing: .08em; }
+    .flip .back { background: var(--greenbg); transform: rotateY(180deg); font-size: .78rem; line-height: 1.4; }
+    .flip .back small { display: block; margin-top: 8px; font-size: .64rem; color: var(--muted); }
+
+    /* PROGRESSO */
+    .progress-wrap { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 0 0 14px; padding: 0 4px; }
+    .progress-step { display: flex; align-items: center; gap: 4px; font-size: .6rem; font-weight: 600; color: var(--muted); opacity: .4; transition: var(--transition); }
+    .progress-step.active { opacity: 1; color: var(--blue); }
+    .progress-step.done { opacity: 1; }
+    .progress-step .num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center; background: var(--line); color: #fff; font-weight: 700; font-size: .6rem; }
+    .progress-step.active .num { background: var(--blue); }
+    .progress-step.done .num { background: var(--green); }
+    .progress-line { flex: 1; height: 3px; background: var(--line); border-radius: 3px; min-width: 12px; }
+    .progress-line.done { background: var(--green); }
+
+    /* CARDS DE PERGUNTA */
+    .card { padding: 22px 24px; display: none; animation: fadeIn .4s ease; }
+    .card.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .card h2 { font-size: 1.2rem; margin-bottom: 4px; line-height: 1.3; }
+    .card .sub { color: var(--muted); font-size: .92rem; margin-bottom: 16px; }
+    .step-indicator { font-size: .7rem; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+    .opcoes { display: flex; flex-direction: column; gap: 8px; }
+    .btn-opcao { padding: 14px 18px; border: 2px solid var(--line); border-radius: 12px; background: #fffdf9; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; transition: var(--transition); text-align: left; display: flex; align-items: center; gap: 10px; width: 100%; color: var(--ink); }
+    .btn-opcao:hover { border-color: var(--blue); background: var(--soft); transform: translateY(-1px); }
+    .btn-opcao .emoji { font-size: 1.2rem; }
+    .opcoes-multi { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-multi { padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; background: #fffdf9; font: inherit; font-weight: 500; font-size: .85rem; cursor: pointer; transition: var(--transition); text-align: left; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+    .btn-multi:hover { border-color: var(--blue); background: var(--soft); }
+    .btn-multi.selected { border-color: var(--green); background: var(--greenbg); }
+    .btn-multi .check { display: none; color: var(--green); font-weight: 700; }
+    .btn-multi.selected .check { display: inline; }
+    .seg { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .seg button { flex: 1; min-width: 90px; padding: 10px 8px; border: 2px solid var(--line); border-radius: 10px; background: #fffdf9; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; color: var(--ink); transition: var(--transition); }
+    .seg button.on { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .lbl { font-weight: 700; font-size: .85rem; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; }
+    .lbl output { font-size: 1.05rem; color: var(--green); }
+    input[type=range] { width: 100%; accent-color: var(--green); margin-bottom: 16px; height: 28px; }
+
+    .feedback { margin-top: 14px; padding: 14px 18px; border-radius: 12px; border-left: 4px solid var(--blue); background: var(--soft); font-size: .9rem; }
+    .feedback.verde { border-left-color: var(--green); background: var(--greenbg); }
+    .feedback.amarelo { border-left-color: var(--yellow); background: var(--yellowbg); }
+    .feedback .title { font-weight: 700; margin-bottom: 2px; }
+    .feedback small { display: block; margin-top: 6px; color: var(--muted); font-size: .72rem; }
+
+    /* RÉGUA LC 142 */
+    .regua { position: relative; height: 96px; margin: 8px 6px 6px; }
+    .regua .trilho { position: absolute; left: 0; right: 0; top: 40px; height: 14px; background: var(--soft); border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+    .regua .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--green2), var(--green)); border-radius: 8px; transition: width .35s ease; }
+    .regua .mk { position: absolute; top: 0; bottom: 0; width: 0; transition: left .35s ease; z-index: 2; }
+    .regua .mk .ln { position: absolute; left: -1px; top: 32px; height: 30px; width: 2px; background: var(--muted); opacity: .5; }
+    .regua .mk .tx { position: absolute; transform: translateX(-50%); font-size: .64rem; font-weight: 700; color: var(--muted); white-space: nowrap; line-height: 1.2; text-align: center; }
+    .regua .mk.up .tx { top: 0; }
+    .regua .mk.down .tx { top: 64px; }
+    .regua .mk.hit .tx { color: var(--green); }
+    .regua .mk.hit .ln { background: var(--green); opacity: 1; }
+    .regua .mk.sel .tx { color: var(--blue); text-decoration: underline; }
+    .regua .mk.sel .ln { background: var(--blue); opacity: 1; width: 3px; }
+    .regua .escala { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: .62rem; color: var(--muted); }
+
+    /* MEDIDOR DE RENDA */
+    .medidor { margin: 6px 0 4px; }
+    .medidor .barra { height: 16px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); position: relative; overflow: hidden; }
+    .medidor .val { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; transition: width .35s ease, background .35s; }
+    .medidor .linha { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--blue); }
+    .medidor .legenda { display: flex; justify-content: space-between; font-size: .68rem; color: var(--muted); margin-top: 4px; }
+    .big { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; }
+    .money { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; background: #fffdf9; margin-bottom: 14px; }
+    .money span { font-weight: 700; color: var(--muted); }
+    .money input { border: 0; outline: none; background: none; font: inherit; font-size: 1.1rem; padding: 11px 0; width: 100%; }
+    .check-line { display: flex; gap: 10px; align-items: flex-start; font-size: .82rem; padding: 10px 12px; border-radius: 10px; background: var(--soft); margin-bottom: 8px; cursor: pointer; }
+    .check-line input { width: 18px; height: 18px; accent-color: var(--green); margin-top: 2px; flex-shrink: 0; }
+
+    /* RESULTADO */
+    .tema { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #fffdf9; }
+    .tema .tt { font-weight: 800; font-size: .98rem; display: flex; align-items: center; gap: 8px; }
+    .tema .tag { font-size: .58rem; text-transform: uppercase; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: var(--greenbg); color: var(--green); margin-left: auto; white-space: nowrap; }
+    .tema p { font-size: .86rem; color: var(--muted); margin-top: 4px; }
+    .tema small { display: block; font-size: .68rem; color: var(--muted); margin-top: 6px; opacity: .85; }
+
+    /* BOTÕES */
+    .btn-group { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .btn { padding: 13px 28px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; transition: var(--transition); flex: 1; min-width: 120px; text-align: center; text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue2)); color: #fff; box-shadow: 0 6px 20px rgba(29, 34, 38, 0.25); }
+    .btn-secondary { background: var(--soft); color: var(--blue); border: 1px solid var(--line); }
+    .btn-success { background: linear-gradient(135deg, var(--green), var(--green2)); color: #fff; box-shadow: 0 6px 20px rgba(184, 154, 87, 0.25); }
+    .btn-whatsapp { background: #25D366; color: #fff; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3); display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .link { background: none; border: 0; color: var(--muted); font: inherit; font-size: .8rem; text-decoration: underline; cursor: pointer; margin-top: 10px; }
+
+    /* FORMULÁRIO */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 700; font-size: .85rem; margin-bottom: 4px; }
+    .form-group label .required { color: var(--red); }
+    .form-group input, .form-group select { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font: inherit; font-size: 1rem; background: #fffdf9; outline: none; transition: var(--transition); }
+    .form-group input:focus { border-color: var(--blue2); box-shadow: 0 0 0 4px rgba(29, 34, 38, 0.10); }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); }
+    .checkbox-group input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+    .checkbox-group label { font-size: .85rem; cursor: pointer; }
+    .checkbox-group label a { color: var(--blue); }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .divider span { font-size: .75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .thank-you { text-align: center; padding: 20px 0; }
+    .thank-you .icon { font-size: 3.5rem; margin-bottom: 8px; }
+    .thank-you p { color: var(--muted); max-width: 420px; margin: 6px auto; }
+
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 16px); }
+      .card { padding: 16px; }
+      .opcoes-multi { grid-template-columns: 1fr; }
+      .btn-group { flex-direction: column; }
+      .hero { padding: 20px 14px; }
+      .progress-step span:not(.num) { display: none; }
+      .flips { grid-template-columns: 1fr; }
+      .flip { height: 128px; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+  
+    /* PADRAO-SITE (padrao_site.py, 17/11/2026) */
+    body { font-family: 'Source Sans 3', 'Segoe UI', sans-serif; }
+    h1, h2, .header .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: 0; }
+    .btn-success, button.calc { background: #b89a57; color: #1d2226; }
+    .btn-success:hover { background: #cbb075; }
+    ::selection { background: #b89a57; color: #1d2226; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="canonical" href="https://advogadozambrano.com.br/direitos-pcd/">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header box">
+    <div class="logo">⚖️ Leandro Zambrano <span>Advogado</span></div>
+    <div class="oab">OAB/RS 40.534</div>
+    <div class="badge">Pessoa com deficiência e INSS</div>
+  </header>
+
+  <!-- TELA INICIAL -->
+  <div id="telaInicial">
+    <section class="hero box">
+      <div class="icon">♿</div>
+      <h1>Deficiência e INSS: <span class="highlight">qual regra da lei</span> se aplica à sua situação?</h1>
+      <p class="sub">Aposentadoria com regra própria, BPC/LOAS, auxílio-inclusão. Responda 5 perguntas e veja o que a lei prevê para cada caminho. No final, se quiser, envie as respostas ao escritório.</p>
+      <button class="btn btn-success" onclick="iniciar()" style="margin-top:14px; width:100%; max-width:320px;">Começar as perguntas</button>
+      <div class="disclaimer">⚠️ Conteúdo informativo. O grau da deficiência e o direito ao benefício dependem da avaliação do INSS e dos documentos de cada caso.</div>
+    </section>
+
+    <section class="sabia box">
+      <h2>Três pontos que pouca gente conhece</h2>
+      <div class="hint">Toque em cada cartão.</div>
+      <div class="flips">
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="Aposentadoria da pessoa com deficiência">
+          <div class="inner">
+            <div class="face front"><div class="n">Sem idade mínima</div><div class="t">aposentadoria da pessoa com deficiência, por tempo</div><div class="tap">toque</div></div>
+            <div class="face back">Na deficiência grave: 25 anos de contribuição (homem) ou 20 (mulher), em qualquer idade. A Reforma de 2019 manteve essa regra.<small>LC 142/2013, art. 3º · EC 103/2019, art. 22</small></div>
+          </div>
+        </button>
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="Visão monocular e surdez unilateral">
+          <div class="inner">
+            <div class="face front"><div class="n">Um olho. Um ouvido.</div><div class="t">também é deficiência para a lei</div><div class="tap">toque</div></div>
+            <div class="face back">A visão monocular é deficiência visual para todos os efeitos legais. A perda auditiva de um só ouvido também pode ser, conforme a avaliação.<small>Lei 14.126/2021 · Lei 14.768/2023</small></div>
+          </div>
+        </button>
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="Auxílio-inclusão">
+          <div class="inner">
+            <div class="face front"><div class="n">R$ 810,50</div><div class="t">para quem recebe BPC e começa a trabalhar</div><div class="tap">toque</div></div>
+            <div class="face back">É o auxílio-inclusão em 2026: metade do BPC, para a pessoa com deficiência moderada ou grave que recebia o BPC e começa a trabalhar ganhando até 2 salários mínimos.<small>Lei 8.742/1993, art. 26-A</small></div>
+          </div>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROGRESSO -->
+  <div class="progress-wrap" id="progressBar" style="display:none;">
+    <div class="progress-step" data-step="1"><span class="num">1</span> <span>Deficiência</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="2"><span class="num">2</span> <span>INSS</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="3"><span class="num">3</span> <span>Tempo</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="4"><span class="num">4</span> <span>Renda</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="5"><span class="num">5</span> <span>Resultado</span></div>
+  </div>
+
+  <!-- P1 -->
+  <div class="card box" id="p1">
+    <div class="step-indicator">Pergunta 1 de 5</div>
+    <h2>As perguntas são sobre quem?</h2>
+    <div class="sub">Pode ser você ou alguém da família.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responder('quem','eu','p2')"><span class="emoji">🙋</span> Sobre mim</button>
+      <button class="btn-opcao" onclick="responder('quem','filho','p2')"><span class="emoji">🧒</span> Sobre meu filho ou minha filha</button>
+      <button class="btn-opcao" onclick="responder('quem','familiar','p2')"><span class="emoji">👪</span> Sobre outro familiar</button>
+    </div>
+  </div>
+
+  <!-- P2 -->
+  <div class="card box" id="p2">
+    <div class="step-indicator">Pergunta 2 de 5</div>
+    <h2>Qual é o tipo de limitação?</h2>
+    <div class="sub">Marque todas que se aplicam.</div>
+    <div class="opcoes-multi" id="tipos">
+      <button class="btn-multi" data-value="fisica" onclick="toggleMulti(this)"><span class="check">✓</span> Física ou motora</button>
+      <button class="btn-multi" data-value="visual" onclick="toggleMulti(this)"><span class="check">✓</span> Visual (inclui visão de um olho só)</button>
+      <button class="btn-multi" data-value="auditiva" onclick="toggleMulti(this)"><span class="check">✓</span> Auditiva (inclui um ouvido só)</button>
+      <button class="btn-multi" data-value="intelectual" onclick="toggleMulti(this)"><span class="check">✓</span> Intelectual</button>
+      <button class="btn-multi" data-value="tea" onclick="toggleMulti(this)"><span class="check">✓</span> Autismo (TEA)</button>
+      <button class="btn-multi" data-value="mental" onclick="toggleMulti(this)"><span class="check">✓</span> Mental ou psicossocial</button>
+      <button class="btn-multi" data-value="outra" onclick="toggleMulti(this)"><span class="check">✓</span> Outra</button>
+    </div>
+    <div class="lbl" style="margin-top:16px;">Há quanto tempo existe a limitação?</div>
+    <div class="seg" id="segDuracao">
+      <button onclick="setSeg(this,'duracao','menos2')">Menos de 2 anos</button>
+      <button onclick="setSeg(this,'duracao','mais2')">2 anos ou mais</button>
+      <button onclick="setSeg(this,'duracao','nascenca')">Desde o nascimento</button>
+    </div>
+    <div class="feedback amarelo" id="fbDuracao" style="display:none;">
+      <div class="title">Um ponto da lei</div>
+      Para o BPC, a lei considera de longo prazo o impedimento que produz efeitos por no mínimo 2 anos, contados também para a frente. Uma limitação recente pode entrar nessa conta, se a previsão é de que dure.
+      <small>Lei 8.742/1993, art. 20, § 10</small>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="ir('p1')">← Voltar</button>
+      <button class="btn btn-primary" onclick="sairP2()">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- P3 -->
+  <div class="card box" id="p3">
+    <div class="step-indicator">Pergunta 3 de 5</div>
+    <h2>Qual é a relação com o INSS hoje?</h2>
+    <div class="sub">Da pessoa com deficiência, não de quem responde.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responder('inss','contribui','p4')"><span class="emoji">📄</span> Trabalha e contribui (carteira, autônomo ou MEI)</button>
+      <button class="btn-opcao" onclick="responder('inss','parou','p4')"><span class="emoji">📅</span> Já contribuiu, mas parou</button>
+      <button class="btn-opcao" onclick="responder('inss','nunca','p5')"><span class="emoji">🚫</span> Nunca contribuiu</button>
+      <button class="btn-opcao" onclick="responder('inss','bpc','p4b')"><span class="emoji">🏦</span> Já recebe o BPC/LOAS</button>
+    </div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="ir('p2')">← Voltar</button></div>
+  </div>
+
+  <!-- P4: RÉGUA LC 142 -->
+  <div class="card box" id="p4">
+    <div class="step-indicator">Pergunta 4 de 5</div>
+    <h2>Tempo de contribuição e a régua da LC 142</h2>
+    <div class="sub">Mexa nos controles e veja onde o tempo informado fica na tabela da lei.</div>
+    <div class="lbl">A tabela da lei é diferente para homens e mulheres</div>
+    <div class="seg" id="segSexo">
+      <button onclick="setSeg(this,'sexo','h'); regua()">Homem</button>
+      <button onclick="setSeg(this,'sexo','m'); regua()">Mulher</button>
+    </div>
+    <div class="lbl">Anos de contribuição (aproximado) <output id="oAnos">15</output></div>
+    <input type="range" id="anos" min="0" max="40" value="15" oninput="regua()">
+    <div class="lbl">Idade <output id="oIdade">45</output></div>
+    <input type="range" id="idade" min="16" max="80" value="45" oninput="regua()">
+    <div class="lbl">Grau, se já souber</div>
+    <div class="seg" id="segGrau">
+      <button class="on" onclick="setSeg(this,'grau','nao_sei'); regua()">Não sei</button>
+      <button onclick="setSeg(this,'grau','leve'); regua()">Leve</button>
+      <button onclick="setSeg(this,'grau','moderada'); regua()">Moderada</button>
+      <button onclick="setSeg(this,'grau','grave'); regua()">Grave</button>
+    </div>
+    <div class="regua" aria-hidden="true">
+      <div class="mk up" id="mkGrave"><div class="tx"></div><div class="ln"></div></div>
+      <div class="mk down" id="mkModerada"><div class="tx"></div><div class="ln"></div></div>
+      <div class="mk up" id="mkLeve"><div class="tx"></div><div class="ln"></div></div>
+      <div class="trilho"><div class="fill" id="fill"></div></div>
+      <div class="escala"><span>0</span><span>40 anos</span></div>
+    </div>
+    <div class="feedback" id="fbRegua"></div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="ir('p3')">← Voltar</button>
+      <button class="btn btn-primary" onclick="ir('p5')">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- P4b: QUEM JÁ RECEBE BPC -->
+  <div class="card box" id="p4b">
+    <div class="step-indicator">Pergunta 4 de 5</div>
+    <h2>Trabalhar é uma possibilidade agora?</h2>
+    <div class="sub">Muita gente recusa emprego com medo de perder o BPC.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="s.trabalho='proposta'; resultado()"><span class="emoji">💼</span> Recebi uma proposta ou quero começar a trabalhar</button>
+      <button class="btn-opcao" onclick="s.trabalho='ja'; resultado()"><span class="emoji">🔧</span> Já comecei a trabalhar</button>
+      <button class="btn-opcao" onclick="s.trabalho='nao'; resultado()"><span class="emoji">🏠</span> Não, no momento não</button>
+    </div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="ir('p3')">← Voltar</button></div>
+  </div>
+
+  <!-- P5: RENDA -->
+  <div class="card box" id="p5">
+    <div class="step-indicator">Pergunta 5 de 5</div>
+    <h2>A conta de renda do BPC</h2>
+    <div class="sub">O BPC olha a renda de quem mora na mesma casa, dividida pelo número de pessoas.</div>
+    <div class="lbl">Quantas pessoas moram na casa, contando a pessoa com deficiência? <output id="oPessoas">3</output></div>
+    <input type="range" id="pessoas" min="1" max="10" value="3" oninput="renda()">
+    <div class="lbl">Renda bruta mensal somada da casa</div>
+    <div class="money"><span>R$</span><input type="text" id="rendaTotal" inputmode="decimal" placeholder="0,00" oninput="renda()"></div>
+    <label class="check-line"><input type="checkbox" id="descontar" onchange="renda()"> <span>Parte dessa renda é BPC ou benefício de até 1 salário mínimo de outro idoso (65+) ou de outra pessoa com deficiência da casa.</span></label>
+    <div id="boxDescontar" style="display:none;">
+      <div class="lbl">Valor desse benefício</div>
+      <div class="money"><span>R$</span><input type="text" id="rendaExcluir" inputmode="decimal" value="1.621,00" oninput="renda()"></div>
+    </div>
+    <div style="margin-top:6px;">
+      <div class="lbl">Renda por pessoa <span class="big" id="perCapita">—</span></div>
+      <div class="medidor">
+        <div class="barra"><div class="val" id="val"></div><div class="linha" id="linha"></div></div>
+        <div class="legenda"><span>R$ 0</span><span>¼ do salário mínimo = R$ 405,25</span><span>R$ 810,50</span></div>
+      </div>
+    </div>
+    <div class="feedback" id="fbRenda"></div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="voltarP5()">← Voltar</button>
+      <button class="btn btn-success" onclick="resultado()">Ver o resultado →</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO + CONTATO -->
+  <div class="card box" id="res">
+    <h2>O que a lei prevê para as suas respostas</h2>
+    <div class="sub">Temas ligados ao que você marcou. Não é parecer: quem define grau e benefício é a avaliação do INSS, com os documentos.</div>
+    <div id="temas"></div>
+
+    <div class="divider"><span>enviar ao escritório</span></div>
+    <p class="sub" style="margin-bottom:12px;">Se quiser, preencha os dados. As respostas vão para o WhatsApp do escritório pela sua própria conversa.</p>
+    <form id="formContato" onsubmit="enviar(event)">
+      <div class="form-group"><label>Nome completo <span class="required">*</span></label><input type="text" id="nome" required placeholder="Seu nome completo"></div>
+      <div class="form-group"><label>WhatsApp <span class="required">*</span></label><input type="tel" id="whats" required placeholder="(51) 9 9999-9999"></div>
+      <div class="form-group"><label>Cidade</label><input type="text" id="cidade" placeholder="Ex.: São Leopoldo"></div>
+      <div class="form-group"><label>Melhor horário</label>
+        <select id="horario"><option value="">Selecione</option><option>Manhã (8h-12h)</option><option>Tarde (13h-18h)</option><option>Noite (18h-21h)</option><option>Qualquer horário</option></select>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="consent" required>
+        <label for="consent">Autorizo o contato por WhatsApp e telefone e o tratamento das informações de saúde que eu enviar, para análise da situação, conforme a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label>
+      </div>
+      <button type="submit" class="btn btn-success" style="width:100%;">Enviar pelo WhatsApp</button>
+    </form>
+    <div class="divider"><span>ou fale diretamente</span></div>
+    <a href="https://wa.me/5551993986391?text=Olá! Gostaria de saber mais sobre os direitos da pessoa com deficiência no INSS." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%; display:flex;">💬 Falar pelo WhatsApp</a>
+    <div style="text-align:center;"><button class="link" onclick="reiniciar()">Refazer as perguntas</button></div>
+  </div>
+
+  <!-- AGRADECIMENTO -->
+  <div class="card box" id="obrigado">
+    <div class="thank-you">
+      <div class="icon">✅</div>
+      <h2>Mensagem pronta no seu WhatsApp</h2>
+      <p>Confira e envie. O escritório responde pelo mesmo número. Laudos e documentos podem ir depois, na própria conversa.</p>
+      <button class="btn btn-secondary" onclick="reiniciar()" style="margin-top:12px; max-width:220px;">Refazer as perguntas</button>
+    </div>
+  </div>
+
+  <footer style="text-align:center; margin-top:16px; padding:14px; font-size:.7rem; color:var(--muted);">
+    <p>Leandro Franciscus Zambrano, advogado • OAB/RS 40.534 • São Leopoldo/RS</p>
+    <p>Conteúdo informativo, com valores de 2026 (salário mínimo de R$ 1.621,00). Não constitui consultoria jurídica nem cria relação advogado-cliente. <a href="privacidade.html" style="color:var(--muted);">Privacidade</a></p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const WHATS = '5551993986391';
+const SM = 1621.00;                 // salário mínimo 2026
+const QUARTO = SM / 4;              // 405,25
+const TAB = { h: { grave: 25, moderada: 29, leve: 33, idade: 60 }, m: { grave: 20, moderada: 24, leve: 28, idade: 55 } };
+const NOMES = {
+  quem: { eu: 'a própria pessoa', filho: 'filho(a)', familiar: 'outro familiar' },
+  duracao: { menos2: 'menos de 2 anos', mais2: '2 anos ou mais', nascenca: 'desde o nascimento' },
+  inss: { contribui: 'contribui hoje', parou: 'já contribuiu, parou', nunca: 'nunca contribuiu', bpc: 'já recebe BPC' },
+  trabalho: { proposta: 'quer começar a trabalhar', ja: 'já começou a trabalhar', nao: 'não trabalha' },
+  grau: { nao_sei: 'não sabe', leve: 'leve', moderada: 'moderada', grave: 'grave' },
+  sexo: { h: 'homem', m: 'mulher' },
+  tipos: { fisica: 'física', visual: 'visual', auditiva: 'auditiva', intelectual: 'intelectual', tea: 'TEA', mental: 'mental/psicossocial', outra: 'outra' }
+};
+const ETAPA = { p1: 1, p2: 1, p3: 2, p4: 3, p4b: 3, p5: 4, res: 5, obrigado: 5 };
+const s = { grau: 'nao_sei', tipos: [] };
+const $ = id => document.getElementById(id);
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = t => { const v = parseFloat(String(t).replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '')); return isNaN(v) ? 0 : v; };
+
+function ir(id) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  $(id).classList.add('active');
+  const e = ETAPA[id];
+  document.querySelectorAll('.progress-step').forEach(p => {
+    const n = +p.dataset.step; p.classList.toggle('active', n === e); p.classList.toggle('done', n < e);
+  });
+  document.querySelectorAll('.progress-line').forEach((l, i) => l.classList.toggle('done', i < e - 1));
+  if (id === 'p4') regua();
+  if (id === 'p5') renda();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function iniciar() { $('telaInicial').style.display = 'none'; $('progressBar').style.display = 'flex'; ir('p1'); }
+function responder(k, v, prox) { s[k] = v; ir(prox); }
+function toggleMulti(el) { el.classList.toggle('selected'); s.tipos = [...document.querySelectorAll('#tipos .selected')].map(b => b.dataset.value); }
+function setSeg(el, k, v) {
+  el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  el.classList.add('on'); s[k] = v;
+  if (k === 'duracao') $('fbDuracao').style.display = v === 'menos2' ? 'block' : 'none';
+}
+function sairP2() {
+  if (!s.tipos.length || !s.duracao) { alert('Marque o tipo de limitação e há quanto tempo ela existe.'); return; }
+  ir('p3');
+}
+function voltarP5() { ir(s.inss === 'bpc' ? 'p4b' : (s.inss === 'nunca' ? 'p3' : 'p4')); }
+
+// ===== RÉGUA LC 142 =====
+function regua() {
+  if (!s.sexo) { s.sexo = 'h'; $('segSexo').children[0].classList.add('on'); }
+  const t = TAB[s.sexo], anos = +$('anos').value, idade = +$('idade').value;
+  s.anos = anos; s.idade = idade;
+  $('oAnos').textContent = anos; $('oIdade').textContent = idade;
+  $('fill').style.width = (anos / 40 * 100) + '%';
+  ['grave', 'moderada', 'leve'].forEach(g => {
+    const mk = $('mk' + g[0].toUpperCase() + g.slice(1));
+    mk.style.left = (t[g] / 40 * 100) + '%';
+    mk.querySelector('.tx').innerHTML = g[0].toUpperCase() + g.slice(1) + '<br>' + t[g] + ' anos';
+    mk.classList.toggle('hit', anos >= t[g]);
+    mk.classList.toggle('sel', s.grau === g);
+  });
+  const alc = ['grave', 'moderada', 'leve'].filter(g => anos >= t[g]);
+  let h = '', cls = 'feedback';
+  if (s.grau !== 'nao_sei') {
+    const falta = t[s.grau] - anos;
+    h = falta <= 0
+      ? `<div class="title">Pela tabela da lei, ${anos} anos alcançam o tempo exigido na deficiência ${s.grau} (${t[s.grau]} anos).</div>`
+      : `<div class="title">Na deficiência ${s.grau}, a lei exige ${t[s.grau]} anos. Pelo informado, faltariam cerca de ${falta}.</div>`;
+    if (falta <= 0) cls += ' verde';
+  } else if (alc.length) {
+    h = `<div class="title">${anos} anos alcançam o tempo da lei para o grau ${alc.join(' e ')}.</div>O grau quem define é a avaliação médica e social do INSS.`;
+    cls += ' verde';
+  } else {
+    h = `<div class="title">O menor tempo da tabela é ${t.grave} anos (deficiência grave).</div>`;
+  }
+  if (idade >= t.idade) {
+    h += `<br>Há também a regra por idade: ${t.idade} anos de idade e 15 de contribuição com deficiência, em qualquer grau.`;
+    if (anos >= 15) cls = 'feedback verde';
+  }
+  h += '<small>LC 142/2013, art. 3º. Conta o tempo contribuído com deficiência; o tempo sem deficiência é convertido proporcionalmente (art. 7º). Sem idade mínima na regra por tempo.</small>';
+  $('fbRegua').className = cls; $('fbRegua').innerHTML = h;
+}
+
+// ===== RENDA BPC =====
+function renda() {
+  const p = +$('pessoas').value, total = num($('rendaTotal').value);
+  $('oPessoas').textContent = p;
+  const desc = $('descontar').checked;
+  $('boxDescontar').style.display = desc ? 'block' : 'none';
+  if (!$('rendaTotal').value.trim()) {
+    s.perCapita = undefined; $('perCapita').textContent = '—'; $('val').style.width = '0';
+    $('fbRenda').className = 'feedback'; $('fbRenda').innerHTML = 'Digite a renda da casa para ver a conta. Se ninguém tem renda, digite 0.';
+    return;
+  }
+  const excl = desc ? Math.min(num($('rendaExcluir').value), total) : 0;
+  const pc = Math.max(total - excl, 0) / p;
+  s.pessoas = p; s.rendaTotal = total; s.rendaExcl = excl; s.perCapita = pc;
+  $('perCapita').textContent = brl(pc);
+  const max = SM / 2, dentro = pc <= QUARTO;
+  $('val').style.width = Math.min(pc / max * 100, 100) + '%';
+  $('val').style.background = dentro ? 'linear-gradient(90deg,#b89a57,#7a6230)' : (pc <= SM / 2 ? '#e0a92a' : '#c9695f');
+  $('linha').style.left = '50%';
+  let h;
+  if (dentro) h = `<div class="title">Abaixo de ¼ do salário mínimo (${brl(QUARTO)} por pessoa).</div>É o critério de renda escrito no art. 20, § 3º, da LOAS.`;
+  else h = `<div class="title">Acima de ¼ do salário mínimo.</div>A lei admite outros elementos de prova da miserabilidade e da vulnerabilidade da família (art. 20, § 11), como gastos com remédios, fraldas e terapias. O número sozinho não encerra a análise.`;
+  h += '<small>Não entram na conta o BPC ou o benefício de até 1 salário mínimo de outro idoso ou pessoa com deficiência da casa (art. 20, § 14), nem a renda do cônjuge que mora em outro endereço.</small>';
+  $('fbRenda').className = 'feedback ' + (dentro ? 'verde' : 'amarelo'); $('fbRenda').innerHTML = h;
+}
+
+// ===== RESULTADO =====
+function tema(ic, titulo, tag, texto, fonte) {
+  return `<div class="tema"><div class="tt">${ic} ${titulo}${tag ? `<span class="tag">${tag}</span>` : ''}</div><p>${texto}</p><small>${fonte}</small></div>`;
+}
+function resultado() {
+  const out = [];
+  if (s.inss === 'contribui' || s.inss === 'parou') {
+    const t = TAB[s.sexo || 'h'];
+    out.push(tema('📐', 'Aposentadoria da pessoa com deficiência', 'ligado ao seu tempo',
+      `Por tempo, sem idade mínima: ${t.grave}, ${t.moderada} ou ${t.leve} anos de contribuição, conforme o grau seja grave, moderado ou leve. Por idade: ${t.idade} anos e 15 de contribuição com deficiência. Valor por tempo: 100% do salário de benefício. Você informou cerca de ${s.anos} anos.`,
+      'LC 142/2013, arts. 3º e 8º · mantida pela EC 103/2019, art. 22'));
+  }
+  if (s.inss === 'bpc') {
+    out.push(tema('💼', 'Auxílio-inclusão', s.trabalho !== 'nao' ? 'ligado à sua resposta' : '',
+      `Quem recebe o BPC, tem deficiência moderada ou grave e passa a trabalhar ganhando até 2 salários mínimos (${brl(SM * 2)}) pode receber o auxílio-inclusão: metade do BPC, ${brl(SM / 2)} em 2026. O BPC fica suspenso enquanto durar o trabalho. Exige CadÚnico atualizado.`,
+      'Lei 8.742/1993, art. 26-A (incluído pela Lei 14.176/2021)'));
+  }
+  if (s.inss === 'parou' || s.inss === 'nunca') {
+    const temRenda = s.perCapita !== undefined;
+    out.push(tema('🏦', 'BPC/LOAS', temRenda ? (s.perCapita <= QUARTO ? 'renda abaixo de ¼' : 'renda acima de ¼') : '',
+      `Um salário mínimo por mês (${brl(SM)} em 2026), sem exigir contribuição ao INSS, para a pessoa com deficiência de qualquer idade cuja família não tenha meios de mantê-la.${temRenda ? ` Renda por pessoa calculada aqui: ${brl(s.perCapita)}.` : ''} Não paga 13º nem gera pensão. Exige CadÚnico atualizado nos últimos 24 meses.`,
+      'Lei 8.742/1993, art. 20 · Lei 15.077/2024'));
+  }
+  const esp = [];
+  if (s.tipos.includes('visual')) esp.push('a visão monocular é deficiência visual para todos os efeitos legais (Lei 14.126/2021)');
+  if (s.tipos.includes('auditiva')) esp.push('a perda auditiva de um só ouvido pode ser deficiência auditiva (Lei 14.768/2023)');
+  if (s.tipos.includes('tea')) esp.push('a pessoa com TEA é considerada pessoa com deficiência para todos os efeitos legais (Lei 12.764/2012, art. 1º, § 2º)');
+  out.push(tema('🩺', 'A avaliação da deficiência', '',
+    'O INSS faz avaliação médica e social: olha o impedimento de longo prazo e as barreiras que ele cria no dia a dia. Laudos com CID, exames, relatórios de terapia e da escola ou do trabalho ajudam a mostrar isso.' + (esp.length ? ' Pelo que você marcou: ' + esp.join('; ') + '.' : ''),
+    'Lei 13.146/2015, art. 2º · LC 142/2013, art. 2º'));
+  $('temas').innerHTML = out.join('');
+  ir('res');
+}
+
+function enviar(e) {
+  e.preventDefault();
+  const n = k => (NOMES[k] && NOMES[k][s[k]]) || 'N/I';
+  let msg = `*Direitos PcD no INSS — respostas*\n\n*Nome:* ${$('nome').value.trim()}\n*WhatsApp:* ${$('whats').value.trim()}\n*Cidade:* ${$('cidade').value.trim() || 'N/I'}\n*Horário:* ${$('horario').value || 'N/I'}\n\n`;
+  msg += `• Sobre: ${n('quem')}\n• Limitação: ${s.tipos.map(t => NOMES.tipos[t]).join(', ')} (${n('duracao')})\n• INSS: ${n('inss')}\n`;
+  if (s.inss === 'contribui' || s.inss === 'parou') msg += `• ${n('sexo')}, ${s.idade} anos, cerca de ${s.anos} anos de contribuição, grau: ${n('grau')}\n`;
+  if (s.inss === 'bpc') msg += `• Trabalho: ${n('trabalho')}\n`;
+  if (s.perCapita !== undefined) msg += `• Casa: ${s.pessoas} pessoa(s), renda ${brl(s.rendaTotal)}${s.rendaExcl ? ` (${brl(s.rendaExcl)} de benefício excluído)` : ''}, por pessoa ${brl(s.perCapita)}\n`;
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`, '_blank');
+  ir('obrigado');
+}
+function reiniciar() { location.reload(); }
+</script>
+</body>
+</html>

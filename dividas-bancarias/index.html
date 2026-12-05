@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dívida Bancária e Revisão de Contratos | Leandro Zambrano Advogado</title>
+  <meta name="description" content="O que a lei diz sobre Pronampe, financiamento, empréstimo, juros, seguro embutido e cobrança indevida. Perguntas para organizar o seu contrato antes de falar com o escritório.">
+  <style>
+    :root {
+      --bg: #faf8f3; --card: #ffffff; --ink: #1d2226; --muted: #575c63; --line: #e4ded1;
+      --blue: #1d2226; --blue2: #3a4047; --green: #7a6230; --green2: #b89a57;
+      --soft: #f3efe6; --greenbg: #f4ecd9; --yellow: #b47d0a; --yellowbg: #fff8e1;
+      --red: #b13a2e; --redbg: #fde8e5;
+      --shadow: 0 20px 50px rgba(29, 34, 38, 0.12); --radius: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 10% 0%, rgba(29, 34, 38, 0.06), transparent 40rem), linear-gradient(145deg, #fdfcf8, var(--bg));
+      color: var(--ink); line-height: 1.6; min-height: 100vh; padding: 20px 0 30px;
+    }
+    .wrap { width: min(680px, calc(100% - 24px)); margin: auto; }
+    .box { background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); margin-bottom: 16px; }
+
+    .header { text-align: center; padding: 16px 16px 12px; }
+    .header .logo { font-size: 1rem; font-weight: 800; color: var(--blue); }
+    .header .logo span { color: var(--green); }
+    .header .oab { font-size: .65rem; color: var(--muted); font-weight: 500; }
+    .header .badge { display: inline-block; background: var(--greenbg); color: var(--green); font-size: .6rem; font-weight: 700; padding: 2px 12px; border-radius: 20px; letter-spacing: .05em; text-transform: uppercase; margin-top: 2px; }
+
+    .hero { text-align: center; padding: 28px 20px 22px; }
+    .hero .icon { font-size: 2.8rem; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(1.45rem, 4vw, 2.1rem); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 10px; }
+    .hero h1 .highlight { color: var(--green); }
+    .hero .sub { font-size: 1.02rem; color: var(--muted); max-width: 520px; margin: 0 auto 6px; }
+    .disclaimer { font-size: .72rem; color: var(--muted); background: var(--soft); padding: 8px 14px; border-radius: 10px; margin: 12px auto 0; max-width: 520px; }
+
+    .sabia { padding: 18px 18px 20px; }
+    .sabia h2 { font-size: 1rem; text-align: center; margin-bottom: 4px; }
+    .sabia .hint { font-size: .75rem; color: var(--muted); text-align: center; margin-bottom: 12px; }
+    .flips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .flip { perspective: 900px; height: 200px; cursor: pointer; border: 0; background: none; font: inherit; color: inherit; padding: 0; }
+    .flip .inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+    .flip.on .inner { transform: rotateY(180deg); }
+    .flip .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid var(--line); }
+    .flip .front { background: linear-gradient(160deg, var(--blue), var(--blue2)); color: #fff; }
+    .flip .front .n { font-size: 1.6rem; font-weight: 800; line-height: 1.05; margin-bottom: 6px; }
+    .flip .front .t { font-size: .78rem; opacity: .9; }
+    .flip .front .tap { font-size: .62rem; opacity: .65; margin-top: 10px; text-transform: uppercase; letter-spacing: .08em; }
+    .flip .back { background: var(--greenbg); transform: rotateY(180deg); font-size: .76rem; line-height: 1.4; }
+    .flip .back small { display: block; margin-top: 8px; font-size: .64rem; color: var(--muted); }
+
+    .progress-wrap { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 0 0 14px; padding: 0 4px; }
+    .progress-step { display: flex; align-items: center; gap: 4px; font-size: .6rem; font-weight: 600; color: var(--muted); opacity: .4; transition: var(--transition); }
+    .progress-step.active { opacity: 1; color: var(--blue); }
+    .progress-step.done { opacity: 1; }
+    .progress-step .num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center; background: var(--line); color: #fff; font-weight: 700; font-size: .6rem; }
+    .progress-step.active .num { background: var(--blue); }
+    .progress-step.done .num { background: var(--green); }
+    .progress-line { flex: 1; height: 3px; background: var(--line); border-radius: 3px; min-width: 12px; }
+    .progress-line.done { background: var(--green); }
+
+    .card { padding: 22px 24px; display: none; animation: fadeIn .4s ease; }
+    .card.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .card h2 { font-size: 1.2rem; margin-bottom: 4px; line-height: 1.3; }
+    .card .sub { color: var(--muted); font-size: .92rem; margin-bottom: 16px; }
+    .step-indicator { font-size: .7rem; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+    .opcoes { display: flex; flex-direction: column; gap: 8px; }
+    .btn-opcao { padding: 14px 18px; border: 2px solid var(--line); border-radius: 12px; background: #fffdf9; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; transition: var(--transition); text-align: left; display: flex; align-items: center; gap: 10px; width: 100%; color: var(--ink); }
+    .btn-opcao:hover { border-color: var(--blue); background: var(--soft); transform: translateY(-1px); }
+    .btn-opcao .emoji { font-size: 1.2rem; }
+    .opcoes-multi { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-multi { padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; background: #fffdf9; font: inherit; font-weight: 500; font-size: .85rem; cursor: pointer; transition: var(--transition); text-align: left; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+    .btn-multi:hover { border-color: var(--blue); background: var(--soft); }
+    .btn-multi.selected { border-color: var(--green); background: var(--greenbg); }
+    .btn-multi .check { display: none; color: var(--green); font-weight: 700; }
+    .btn-multi.selected .check { display: inline; }
+    .seg { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .seg button { flex: 1; min-width: 90px; padding: 10px 8px; border: 2px solid var(--line); border-radius: 10px; background: #fffdf9; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; color: var(--ink); transition: var(--transition); }
+    .seg button.on { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .lbl { font-weight: 700; font-size: .85rem; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; }
+
+    .feedback { margin-top: 14px; padding: 14px 18px; border-radius: 12px; border-left: 4px solid var(--blue); background: var(--soft); font-size: .9rem; }
+    .feedback.verde { border-left-color: var(--green); background: var(--greenbg); }
+    .feedback.amarelo { border-left-color: var(--yellow); background: var(--yellowbg); }
+    .feedback .title { font-weight: 700; margin-bottom: 2px; }
+    .feedback small { display: block; margin-top: 6px; color: var(--muted); font-size: .72rem; }
+
+    /* CONTA DOS 720 DIAS */
+    .data-in { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font: inherit; font-size: 1.05rem; background: #fffdf9; margin-bottom: 12px; }
+    .janela { margin: 6px 0 4px; }
+    .janela .barra { height: 16px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); position: relative; overflow: hidden; }
+    .janela .val { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; transition: width .35s ease, background .35s; }
+    .janela .legenda { display: flex; justify-content: space-between; font-size: .68rem; color: var(--muted); margin-top: 4px; }
+    .big { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+
+    .tema { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #fffdf9; }
+    .tema .tt { font-weight: 800; font-size: .98rem; display: flex; align-items: center; gap: 8px; }
+    .tema .tag { font-size: .58rem; text-transform: uppercase; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: var(--greenbg); color: var(--green); margin-left: auto; white-space: nowrap; }
+    .tema p { font-size: .86rem; color: var(--muted); margin-top: 4px; }
+    .tema small { display: block; font-size: .68rem; color: var(--muted); margin-top: 6px; opacity: .85; }
+
+    .btn-group { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .btn { padding: 13px 28px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; transition: var(--transition); flex: 1; min-width: 120px; text-align: center; text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue2)); color: #fff; box-shadow: 0 6px 20px rgba(29, 34, 38, 0.25); }
+    .btn-secondary { background: var(--soft); color: var(--blue); border: 1px solid var(--line); }
+    .btn-success { background: linear-gradient(135deg, var(--green), var(--green2)); color: #fff; box-shadow: 0 6px 20px rgba(184, 154, 87, 0.25); }
+    .btn-whatsapp { background: #25D366; color: #fff; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3); display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .link { background: none; border: 0; color: var(--muted); font: inherit; font-size: .8rem; text-decoration: underline; cursor: pointer; margin-top: 10px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 700; font-size: .85rem; margin-bottom: 4px; }
+    .form-group label .required { color: var(--red); }
+    .form-group input, .form-group select { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font: inherit; font-size: 1rem; background: #fffdf9; outline: none; transition: var(--transition); }
+    .form-group input:focus { border-color: var(--blue2); box-shadow: 0 0 0 4px rgba(29, 34, 38, 0.10); }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); }
+    .checkbox-group input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+    .checkbox-group label { font-size: .85rem; cursor: pointer; }
+    .checkbox-group label a { color: var(--blue); }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .divider span { font-size: .75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .thank-you { text-align: center; padding: 20px 0; }
+    .thank-you .icon { font-size: 3.5rem; margin-bottom: 8px; }
+    .thank-you p { color: var(--muted); max-width: 420px; margin: 6px auto; }
+
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 16px); }
+      .card { padding: 16px; }
+      .opcoes-multi { grid-template-columns: 1fr; }
+      .btn-group { flex-direction: column; }
+      .hero { padding: 20px 14px; }
+      .progress-step span:not(.num) { display: none; }
+      .flips { grid-template-columns: 1fr; }
+      .flip { height: 136px; }
+    }
+  
+    /* PADRAO-SITE (padrao_site.py, 17/11/2026) */
+    body { font-family: 'Source Sans 3', 'Segoe UI', sans-serif; }
+    h1, h2, .header .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: 0; }
+    .btn-success, button.calc { background: #b89a57; color: #1d2226; }
+    .btn-success:hover { background: #cbb075; }
+    ::selection { background: #b89a57; color: #1d2226; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="canonical" href="https://advogadozambrano.com.br/dividas-bancarias/">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header box">
+    <div class="logo">⚖️ Leandro Zambrano <span>Advogado</span></div>
+    <div class="oab">OAB/RS 40.534</div>
+    <div class="badge">Dívida bancária e revisão de contratos</div>
+  </header>
+
+  <!-- TELA INICIAL -->
+  <div id="telaInicial">
+    <section class="hero box">
+      <div class="icon">🏦</div>
+      <h1>Dívida com banco: <span class="highlight">o que a lei diz</span> sobre o seu contrato?</h1>
+      <p class="sub">Pronampe, financiamento, empréstimo, consignado, juros, seguro embutido, cobrança que você não reconhece. Responda algumas perguntas e veja os pontos da lei ligados às suas respostas. No final, se quiser, envie ao escritório.</p>
+      <button class="btn btn-success" onclick="iniciar()" style="margin-top:14px; width:100%; max-width:320px;">Começar as perguntas</button>
+      <div class="disclaimer">⚠️ Conteúdo informativo. O que vale para cada caso depende do contrato, dos aditivos e do extrato da operação.</div>
+    </section>
+
+    <section class="sabia box">
+      <h2>Seis pontos que pouca gente conhece</h2>
+      <div class="hint">Toque em cada cartão.</div>
+      <div class="flips">
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="Garantia no Pronampe">
+          <div class="inner">
+            <div class="face front"><div class="n">Só garantia pessoal</div><div class="t">é o que a lei do Pronampe permite exigir</div><div class="tap">toque</div></div>
+            <div class="face back">"Somente poderá ser exigida a garantia pessoal do proponente", no valor do empréstimo com os encargos (até 150% se a empresa tem menos de 1 ano).<small>Lei 13.999/2020, art. 4º, § 2º · Regulamento FGO Pronampe, art. 5º, III</small></div>
+          </div>
+        </button>
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="720 dias do desconto de 40%">
+          <div class="inner">
+            <div class="face front"><div class="n">720 dias</div><div class="t">para quem teve o desconto de 40% do Pronampe na enchente</div><div class="tap">toque</div></div>
+            <div class="face back">Quitar a operação em até 720 dias da contratação obriga a devolver o desconto inteiro.<small>Portaria MEMP 109/2024, art. 3º</small></div>
+          </div>
+        </button>
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="Seguro no financiamento">
+          <div class="inner">
+            <div class="face front"><div class="n">Seguro não é obrigatório</div><div class="t">no financiamento e no empréstimo</div><div class="tap">toque</div></div>
+            <div class="face back">"O consumidor não pode ser compelido a contratar seguro com a instituição financeira ou com seguradora por ela indicada."<small>STJ, Tema 972 (REsp 1.639.320/SP)</small></div>
+          </div>
+        </button>
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="Cobrança indevida">
+          <div class="inner">
+            <div class="face front"><div class="n">Reclame por escrito</div><div class="t">cobrança que você não contratou</div><div class="tap">toque</div></div>
+            <div class="face back">Se o banco se omite ou recusa diante de reclamação prévia, isso já é indício para a devolução em dobro do CDC.<small>CDC, art. 42, parágrafo único · STJ, Tema 929 (2026)</small></div>
+          </div>
+        </button>
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="Prescrição conta da última parcela">
+          <div class="inner">
+            <div class="face front"><div class="n">5 anos da última parcela</div><div class="t">o prazo para cobrar o contrato na Justiça</div><div class="tap">toque</div></div>
+            <div class="face back">Mesmo quando o banco antecipa o vencimento, a prescrição conta do vencimento da última parcela do contrato.<small>CC, art. 206, § 5º, I · STJ, AgInt no REsp 1.730.186/PR</small></div>
+          </div>
+        </button>
+        <button class="flip" onclick="this.classList.toggle('on')" aria-label="Nome limpo não é dívida extinta">
+          <div class="inner">
+            <div class="face front"><div class="n">Nome limpo não é dívida extinta</div><div class="t">cadastro negativo e prescrição são contas diferentes</div><div class="tap">toque</div></div>
+            <div class="face back">A negativação dura no máximo 5 anos, ou menos se a dívida prescrever antes. Sair do cadastro não apaga a dívida.<small>CDC, art. 43, §§ 1º e 5º</small></div>
+          </div>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROGRESSO -->
+  <div class="progress-wrap" id="progressBar" style="display:none;">
+    <div class="progress-step" data-step="1"><span class="num">1</span> <span>Contrato</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="2"><span class="num">2</span> <span>Detalhes</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="3"><span class="num">3</span> <span>Pontos</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="4"><span class="num">4</span> <span>Hoje</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="5"><span class="num">5</span> <span>Resultado</span></div>
+  </div>
+
+  <!-- P0: QUAL CONTRATO -->
+  <div class="card box" id="p0">
+    <div class="step-indicator">Primeira pergunta</div>
+    <h2>Qual é o contrato?</h2>
+    <div class="sub">Se houver mais de um, responda pelo que mais preocupa.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responder('tipo','pronampe','p1')"><span class="emoji">🏭</span> Pronampe da empresa</button>
+      <button class="btn-opcao" onclick="responder('tipo','empresa','q2')"><span class="emoji">🏢</span> Outro crédito da empresa (capital de giro, CCB, conta garantida)</button>
+      <button class="btn-opcao" onclick="responder('tipo','veiculo','q2')"><span class="emoji">🚗</span> Financiamento de veículo</button>
+      <button class="btn-opcao" onclick="responder('tipo','pessoal','q2')"><span class="emoji">💵</span> Empréstimo pessoal ou crédito na conta</button>
+      <button class="btn-opcao" onclick="responder('tipo','consignado','q2')"><span class="emoji">🧾</span> Consignado ou cartão consignado (RMC/RCC)</button>
+      <button class="btn-opcao" onclick="responder('tipo','naoreconheco','q2')"><span class="emoji">❓</span> Uma cobrança que não reconheço</button>
+    </div>
+  </div>
+
+  <!-- Q2: O QUE INCOMODA -->
+  <div class="card box" id="q2">
+    <div class="step-indicator">Pergunta 2 de 4</div>
+    <h2>O que mais incomoda nesse contrato?</h2>
+    <div class="sub">Marque todas que se aplicam.</div>
+    <div class="opcoes-multi" id="pontos">
+      <button class="btn-multi" data-value="juros" onclick="toggleMulti(this)"><span class="check">✓</span> Juros muito altos</button>
+      <button class="btn-multi" data-value="seguro" onclick="toggleMulti(this)"><span class="check">✓</span> Seguro ou assistência que não escolhi</button>
+      <button class="btn-multi" data-value="tarifas" onclick="toggleMulti(this)"><span class="check">✓</span> Tarifas (cadastro, avaliação, registro)</button>
+      <button class="btn-multi" data-value="naocontratada" onclick="toggleMulti(this)"><span class="check">✓</span> Cobrança ou desconto que não contratei</button>
+      <button class="btn-multi" data-value="parcela" onclick="toggleMulti(this)"><span class="check">✓</span> A parcela não cabe mais no orçamento</button>
+      <button class="btn-multi" data-value="varias" onclick="toggleMulti(this)"><span class="check">✓</span> São várias dívidas ao mesmo tempo</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="ir('p0')">← Voltar</button>
+      <button class="btn btn-primary" onclick="sairQ2()">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- Q3: SITUAÇÃO -->
+  <div class="card box" id="q3">
+    <div class="step-indicator">Pergunta 3 de 4</div>
+    <h2>Como está o contrato hoje?</h2>
+    <div class="sub">Escolha a opção mais próxima.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responder('sit','emdia','q4')"><span class="emoji">✅</span> Em dia</button>
+      <button class="btn-opcao" onclick="responder('sit','atraso','q4')"><span class="emoji">📅</span> Com parcelas atrasadas</button>
+      <button class="btn-opcao" onclick="responder('sit','busca','q4')"><span class="emoji">🚗</span> Busca e apreensão do veículo</button>
+      <button class="btn-opcao" onclick="responder('sit','judicial','q4')"><span class="emoji">⚖️</span> O banco já cobra na Justiça</button>
+      <button class="btn-opcao" onclick="responder('sit','quitado','q4')"><span class="emoji">🏁</span> Já quitei</button>
+    </div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="ir('q2')">← Voltar</button></div>
+  </div>
+
+  <!-- Q4: RECLAMOU? -->
+  <div class="card box" id="q4">
+    <div class="step-indicator">Pergunta 4 de 4</div>
+    <h2>Você já reclamou por escrito com o banco?</h2>
+    <div class="sub">SAC com protocolo, e-mail, ouvidoria, consumidor.gov.br ou Procon.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="s.reclamou='sim'; resultado()"><span class="emoji">📨</span> Sim, e tenho o protocolo ou a resposta</button>
+      <button class="btn-opcao" onclick="s.reclamou='verbal'; resultado()"><span class="emoji">📞</span> Só por telefone, sem protocolo</button>
+      <button class="btn-opcao" onclick="s.reclamou='nao'; resultado()"><span class="emoji">✋</span> Ainda não</button>
+    </div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="ir('q3')">← Voltar</button></div>
+  </div>
+
+  <!-- P1 -->
+  <div class="card box" id="p1">
+    <div class="step-indicator">Pronampe · pergunta 1 de 5</div>
+    <h2>Com quem é o Pronampe?</h2>
+    <div class="sub">Se houver mais de um contrato, responda pelo que mais preocupa.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responder('banco','bb','p2')"><span class="emoji">🏦</span> Banco do Brasil</button>
+      <button class="btn-opcao" onclick="responder('banco','caixa','p2')"><span class="emoji">🏦</span> Caixa</button>
+      <button class="btn-opcao" onclick="responder('banco','banrisul','p2')"><span class="emoji">🏦</span> Banrisul</button>
+      <button class="btn-opcao" onclick="responder('banco','coop','p2')"><span class="emoji">🤝</span> Cooperativa de crédito (Sicredi, Sicoob, Cresol…)</button>
+      <button class="btn-opcao" onclick="responder('banco','outro','p2')"><span class="emoji">🏢</span> Outro banco</button>
+    </div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="ir('p0')">← Voltar</button></div>
+  </div>
+
+  <!-- P2 -->
+  <div class="card box" id="p2">
+    <div class="step-indicator">Pronampe · pergunta 2 de 5</div>
+    <h2>Quando o contrato foi assinado?</h2>
+    <div class="sub">A data está na primeira página da cédula.</div>
+    <div class="seg" id="segQuando">
+      <button onclick="setSeg(this,'quando','antes')">Antes de maio/2024</button>
+      <button onclick="setSeg(this,'quando','enchente')">Maio a dez./2024</button>
+      <button onclick="setSeg(this,'quando','depois')">2025 ou depois</button>
+      <button onclick="setSeg(this,'quando','naosei')">Não sei</button>
+    </div>
+    <div id="boxDesconto" style="display:none;">
+      <div class="lbl">Teve o desconto de 40% da enchente?</div>
+      <div class="seg" id="segDesconto">
+        <button onclick="setSeg(this,'desconto','sim')">Sim</button>
+        <button onclick="setSeg(this,'desconto','nao')">Não</button>
+        <button onclick="setSeg(this,'desconto','naosei')">Não sei</button>
+      </div>
+    </div>
+    <div class="feedback amarelo" id="fbGaucho" style="display:none;">
+      <div class="title">Pronampe ou Pronampe Gaúcho?</div>
+      Em 2024 o Banrisul operou também o Pronampe Gaúcho, programa do Estado, com subsídio de 40% e regras próprias (juros limitados a 1,35% ao mês, 60 meses). A cédula diz qual dos dois é o seu.
+      <small>Decreto RS 57.722/2024, arts. 6º e 8º</small>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="ir('p1')">← Voltar</button>
+      <button class="btn btn-primary" onclick="sairP2()">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- P3 -->
+  <div class="card box" id="p3">
+    <div class="step-indicator">Pronampe · pergunta 3 de 5</div>
+    <h2>Que garantias foram assinadas?</h2>
+    <div class="sub">Marque todas que aparecem na cédula ou em contrato separado.</div>
+    <div class="opcoes-multi" id="garantias">
+      <button class="btn-multi" data-value="aval_socio" onclick="toggleMulti(this)"><span class="check">✓</span> Aval do sócio que pediu</button>
+      <button class="btn-multi" data-value="aval_terceiro" onclick="toggleMulti(this)"><span class="check">✓</span> Aval de cônjuge ou parente que não é sócio</button>
+      <button class="btn-multi" data-value="imovel" onclick="toggleMulti(this)"><span class="check">✓</span> Imóvel (alienação fiduciária ou hipoteca)</button>
+      <button class="btn-multi" data-value="veiculo" onclick="toggleMulti(this)"><span class="check">✓</span> Veículo ou máquina</button>
+      <button class="btn-multi" data-value="recebiveis" onclick="toggleMulti(this)"><span class="check">✓</span> Aplicação, cartão ou recebíveis presos</button>
+      <button class="btn-multi" data-value="naosei" onclick="toggleMulti(this)"><span class="check">✓</span> Não sei</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="ir('p2')">← Voltar</button>
+      <button class="btn btn-primary" onclick="sairP3()">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- P4 -->
+  <div class="card box" id="p4">
+    <div class="step-indicator">Pronampe · pergunta 4 de 5</div>
+    <h2>Como está o contrato hoje?</h2>
+    <div class="sub">Escolha a opção mais próxima.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="sairP4('emdia')"><span class="emoji">✅</span> Em dia, mas a parcela pesa</button>
+      <button class="btn-opcao" onclick="sairP4('atraso')"><span class="emoji">📅</span> Atrasado há menos de 6 meses</button>
+      <button class="btn-opcao" onclick="sairP4('atraso6')"><span class="emoji">⏳</span> Atrasado há mais de 6 meses</button>
+      <button class="btn-opcao" onclick="sairP4('negado')"><span class="emoji">✉️</span> Pedi renegociação e o banco negou</button>
+      <button class="btn-opcao" onclick="sairP4('judicial')"><span class="emoji">⚖️</span> O banco já cobra na Justiça</button>
+      <button class="btn-opcao" onclick="sairP4('quitar')"><span class="emoji">💰</span> Estou pensando em quitar</button>
+    </div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="ir('p3')">← Voltar</button></div>
+  </div>
+
+  <!-- P5: CONTA DOS 720 DIAS -->
+  <div class="card box" id="p5">
+    <div class="step-indicator">Pronampe · pergunta 5 de 5</div>
+    <h2>A conta dos 720 dias</h2>
+    <div class="sub">Para o Pronampe com desconto de 40%: quitar antes de 720 dias da contratação obriga a devolver o desconto inteiro. Digite a data da cédula.</div>
+    <div class="lbl">Data da contratação</div>
+    <input type="date" id="dataContrato" class="data-in" min="2024-05-23" max="2024-12-31" oninput="janela()">
+    <div class="janela" id="boxJanela" style="display:none;">
+      <div class="lbl">A janela termina em <span class="big" id="fimJanela">—</span></div>
+      <div class="barra"><div class="val" id="val"></div></div>
+      <div class="legenda"><span id="lgIni">contratação</span><span id="lgFim">720 dias</span></div>
+    </div>
+    <div class="feedback" id="fbJanela">Escolha a data. Se não souber agora, pode continuar: a conta vai na mensagem quando você tiver a cédula.</div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="ir('p4')">← Voltar</button>
+      <button class="btn btn-success" onclick="resultado()">Ver o resultado →</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO + CONTATO -->
+  <div class="card box" id="res">
+    <h2>O que a lei diz sobre as suas respostas</h2>
+    <div class="sub">Pontos ligados ao que você marcou. Não é parecer: o que vale para o seu caso depende da cédula, dos aditivos e do extrato.</div>
+    <div id="temas"></div>
+
+    <div class="divider"><span>enviar ao escritório</span></div>
+    <p class="sub" style="margin-bottom:12px;">Se quiser, preencha os dados. As respostas vão para o WhatsApp do escritório pela sua própria conversa.</p>
+    <form id="formContato" onsubmit="enviar(event)">
+      <div class="form-group"><label>Nome completo <span class="required">*</span></label><input type="text" id="nome" required placeholder="Seu nome completo"></div>
+      <div class="form-group"><label>WhatsApp <span class="required">*</span></label><input type="tel" id="whats" required placeholder="(51) 9 9999-9999"></div>
+      <div class="form-group"><label>Cidade da empresa</label><input type="text" id="cidade" placeholder="Ex.: São Leopoldo"></div>
+      <div class="form-group"><label>Melhor horário</label>
+        <select id="horario"><option value="">Selecione</option><option>Manhã (8h-12h)</option><option>Tarde (13h-18h)</option><option>Noite (18h-21h)</option><option>Qualquer horário</option></select>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="consent" required>
+        <label for="consent">Autorizo o contato por WhatsApp e telefone e o uso destas informações para análise da situação, conforme a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label>
+      </div>
+      <button type="submit" class="btn btn-success" style="width:100%;">Enviar pelo WhatsApp</button>
+    </form>
+    <div class="divider"><span>ou fale diretamente</span></div>
+    <a href="https://wa.me/5551993986391?text=Olá! Tenho um contrato de Pronampe e gostaria de falar sobre ele." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%; display:flex;">💬 Falar pelo WhatsApp</a>
+    <div style="text-align:center;"><button class="link" onclick="reiniciar()">Refazer as perguntas</button></div>
+  </div>
+
+  <!-- AGRADECIMENTO -->
+  <div class="card box" id="obrigado">
+    <div class="thank-you">
+      <div class="icon">✅</div>
+      <h2>Mensagem pronta no seu WhatsApp</h2>
+      <p>Confira e envie. O escritório responde pelo mesmo número. A cédula, os aditivos e o extrato podem ir depois, na própria conversa.</p>
+      <button class="btn btn-secondary" onclick="reiniciar()" style="margin-top:12px; max-width:220px;">Refazer as perguntas</button>
+    </div>
+  </div>
+
+  <footer style="text-align:center; margin-top:16px; padding:14px; font-size:.7rem; color:var(--muted);">
+    <p>Leandro Franciscus Zambrano, advogado • OAB/RS 40.534 • São Leopoldo/RS</p>
+    <p>Conteúdo informativo. Não constitui consultoria jurídica nem cria relação advogado-cliente. <a href="privacidade.html" style="color:var(--muted);">Privacidade</a></p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const WHATS = '5551993986391';
+const DIAS = 720;                    // Portaria MEMP 109/2024, art. 3º
+const NOMES = {
+  tipo: { pronampe: 'Pronampe da empresa', empresa: 'outro crédito da empresa', veiculo: 'financiamento de veículo', pessoal: 'empréstimo pessoal', consignado: 'consignado/cartão consignado', naoreconheco: 'cobrança que não reconhece' },
+  pontos: { juros: 'juros altos', seguro: 'seguro não escolhido', tarifas: 'tarifas', naocontratada: 'cobrança não contratada', parcela: 'parcela não cabe', varias: 'várias dívidas' },
+  sit: { emdia: 'em dia', atraso: 'parcelas atrasadas', busca: 'busca e apreensão', judicial: 'banco já cobra na Justiça', quitado: 'já quitou' },
+  reclamou: { sim: 'sim, com protocolo', verbal: 'só por telefone', nao: 'ainda não' },
+  banco: { bb: 'Banco do Brasil', caixa: 'Caixa', banrisul: 'Banrisul', coop: 'cooperativa de crédito', outro: 'outro banco' },
+  quando: { antes: 'antes de maio/2024', enchente: 'maio a dezembro/2024', depois: '2025 ou depois', naosei: 'não sabe' },
+  desconto: { sim: 'sim', nao: 'não', naosei: 'não sabe' },
+  situacao: { emdia: 'em dia, parcela pesa', atraso: 'atrasado há menos de 6 meses', atraso6: 'atrasado há mais de 6 meses', negado: 'pediu renegociação, banco negou', judicial: 'banco já cobra na Justiça', quitar: 'pensa em quitar' },
+  garantias: { aval_socio: 'aval do sócio', aval_terceiro: 'aval de não sócio', imovel: 'imóvel', veiculo: 'veículo/máquina', recebiveis: 'aplicação/recebíveis', naosei: 'não sabe' }
+};
+const ETAPA = { p0: 1, p1: 1, p2: 2, p3: 3, p4: 4, p5: 4, q2: 2, q3: 3, q4: 4, res: 5, obrigado: 5 };
+const s = { garantias: [], pontos: [] };
+const $ = id => document.getElementById(id);
+const fmt = d => d.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+const hoje = () => { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); };
+
+function ir(id) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  $(id).classList.add('active');
+  const e = ETAPA[id];
+  document.querySelectorAll('.progress-step').forEach(p => {
+    const n = +p.dataset.step; p.classList.toggle('active', n === e); p.classList.toggle('done', n < e);
+  });
+  document.querySelectorAll('.progress-line').forEach((l, i) => l.classList.toggle('done', i < e - 1));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function iniciar() { $('telaInicial').style.display = 'none'; $('progressBar').style.display = 'flex'; ir('p0'); }
+function responder(k, v, prox) { s[k] = v; ir(prox); }
+function toggleMulti(el) {
+  el.classList.toggle('selected');
+  s.garantias = [...document.querySelectorAll('#garantias .selected')].map(b => b.dataset.value);
+  s.pontos = [...document.querySelectorAll('#pontos .selected')].map(b => b.dataset.value);
+}
+function sairQ2() {
+  if (!s.pontos.length) { alert('Marque ao menos uma opção.'); return; }
+  ir('q3');
+}
+function setSeg(el, k, v) {
+  el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  el.classList.add('on'); s[k] = v;
+  if (k === 'quando') {
+    const mostra = v === 'enchente' || v === 'naosei';
+    $('boxDesconto').style.display = mostra ? 'block' : 'none';
+    if (!mostra) { s.desconto = undefined; $('segDesconto').querySelectorAll('button').forEach(b => b.classList.remove('on')); }
+  }
+}
+function sairP2() {
+  if (!s.quando) { alert('Escolha quando o contrato foi assinado.'); return; }
+  if ($('boxDesconto').style.display === 'block' && !s.desconto) { alert('Diga se teve o desconto de 40%.'); return; }
+  ir('p3');
+}
+function sairP3() {
+  if (!s.garantias.length) { alert('Marque ao menos uma opção (pode ser "Não sei").'); return; }
+  ir('p4');
+}
+// a conta dos 720 dias só aparece para quem contratou entre maio e dezembro de 2024 e teve (ou não sabe se teve) o desconto
+function precisaJanela() { return s.quando === 'enchente' && (s.desconto === 'sim' || s.desconto === 'naosei'); }
+function sairP4(v) {
+  s.situacao = v;
+  if (precisaJanela()) { $('fbGaucho').style.display = 'none'; ir('p5'); janela(); } else resultado();
+}
+
+// ===== CONTA DOS 720 DIAS =====
+function janela() {
+  const v = $('dataContrato').value;
+  if (!v) { s.fim = undefined; $('boxJanela').style.display = 'none'; return; }
+  const ini = new Date(v + 'T00:00:00Z');
+  const fim = new Date(ini.getTime() + DIAS * 864e5);
+  const passados = Math.round((hoje() - ini) / 864e5);
+  const faltam = DIAS - passados;
+  s.dataContrato = fmt(ini); s.fim = fmt(fim); s.faltam = faltam;
+  $('boxJanela').style.display = 'block';
+  $('fimJanela').textContent = fmt(fim);
+  $('lgIni').textContent = fmt(ini); $('lgFim').textContent = fmt(fim);
+  const pct = Math.max(0, Math.min(passados / DIAS, 1)) * 100;
+  $('val').style.width = pct + '%';
+  $('val').style.background = faltam > 0 ? 'linear-gradient(90deg,#e0a92a,#b47d0a)' : 'linear-gradient(90deg,#b89a57,#7a6230)';
+  let h, cls;
+  if (faltam > 0) {
+    h = `<div class="title">Faltam ${faltam} dia${faltam === 1 ? '' : 's'} para completar os 720 dias.</div>Até ${fmt(fim)}, quitar a operação obriga a devolver o desconto inteiro, pelo texto da portaria.`;
+    cls = 'amarelo';
+  } else {
+    h = `<div class="title">Os 720 dias terminaram em ${fmt(fim)}.</div>A partir daí, a trava da devolução do desconto prevista na portaria não alcança a quitação.`;
+    cls = 'verde';
+  }
+  h += '<small>Portaria MEMP 109/2024, art. 3º: "liquidação antecipada da operação de crédito […] ocorrida em até 720 dias da data da contratação". Conta em dias corridos a partir da data da cédula.</small>';
+  $('fbJanela').className = 'feedback ' + cls; $('fbJanela').innerHTML = h;
+}
+
+// ===== RESULTADO =====
+function tema(ic, titulo, tag, texto, fonte) {
+  return `<div class="tema"><div class="tt">${ic} ${titulo}${tag ? `<span class="tag">${tag}</span>` : ''}</div><p>${texto}</p><small>${fonte}</small></div>`;
+}
+function resultadoGeral() {
+  const out = [], p = s.pontos, consumo = s.tipo !== 'empresa';
+  if (p.includes('juros')) {
+    out.push(tema('📈', 'Juros e a taxa média do Banco Central', 'ligado à sua resposta',
+      'O Banco Central publica a taxa média de cada tipo de crédito, mês a mês. Ela é ponto de partida para comparar, não prova sozinha de abuso: o STJ trata a revisão dos juros como excepcional, com a abusividade demonstrada no caso concreto, e a questão está em recurso repetitivo para virar regra obrigatória. O que se confere é a taxa e o custo efetivo total (CET) do contrato, a média daquela modalidade no mês da assinatura e quanto uma se afasta da outra.',
+      'STJ, REsp 1.061.530/RS e REsp 2.200.194/RS · Tema 1.378/STJ (afetado)'));
+  }
+  if (p.includes('seguro')) {
+    out.push(tema('🛡️', 'Seguro embutido', 'ligado à sua resposta',
+      `${consumo ? '' : 'Em contrato da empresa, depende de haver relação de consumo. '}Nos contratos bancários, "o consumidor não pode ser compelido a contratar seguro com a instituição financeira ou com seguradora por ela indicada". O seguro não é proibido: o que conta é se havia liberdade real de recusar ou de escolher outra seguradora. Guarde o contrato e a proposta do seguro.`,
+      'STJ, Tema 972, tese 2.2 (REsp 1.639.320/SP)'));
+  }
+  if (p.includes('tarifas')) {
+    out.push(tema('🧮', 'Tarifas do contrato', '',
+      'A tarifa de cadastro pode ser cobrada no início do relacionamento com o banco. A de avaliação do bem e o registro do contrato são válidos, salvo se o serviço não foi efetivamente prestado ou se o valor é excessivo. É abusivo cobrar "serviços de terceiros" sem dizer qual serviço.',
+      'Súmula 566/STJ · STJ, Tema 958 (REsp 1.578.553/SP)'));
+  }
+  if (p.includes('naocontratada') || s.tipo === 'naoreconheco') {
+    out.push(tema('📨', 'Cobrança que você não contratou', s.reclamou === 'sim' ? 'você já reclamou' : 'reclame por escrito',
+      `A lei prevê a devolução em dobro do que foi pago a mais por cobrança indevida, salvo engano justificável. Em 2026 o STJ fixou que a omissão ou recusa do banco diante de reclamação prévia do consumidor é indício suficiente para o dobro, e que cabe ao banco provar que agiu de boa-fé. ${s.reclamou === 'sim' ? 'Guarde o protocolo e a resposta.' : 'Reclame por escrito (SAC com protocolo, e-mail, ouvidoria ou consumidor.gov.br) e guarde a resposta, ou a falta dela.'}`,
+      'CDC, art. 42, parágrafo único · STJ, Tema 929 (REsp 1.963.770/CE, 15/09/2026)'));
+  }
+  if ((p.includes('parcela') || p.includes('varias')) && s.tipo !== 'empresa') {
+    out.push(tema('⚖️', 'Superendividamento', '',
+      'Quando as dívidas de consumo comprometem o mínimo para viver, a lei prevê um processo de repactuação: o consumidor apresenta um plano de pagamento de até 5 anos, numa audiência de conciliação com todos os credores juntos. Ficam fora dessa repactuação as dívidas com garantia real, o financiamento imobiliário e o crédito rural.',
+      'CDC, arts. 104-A a 104-C (Lei 14.181/2021), art. 104-A, § 1º'));
+  }
+  if (p.includes('seguro') || p.includes('tarifas')) {
+    if (s.sit === 'atraso' || s.sit === 'busca' || s.sit === 'judicial') {
+      out.push(tema('⚠️', 'Um aviso sobre a parcela', '',
+        'Discutir seguro ou tarifa não suspende a parcela: o STJ fixou que a abusividade de encargos acessórios não descaracteriza a mora. O que pode afastar a mora é a discussão dos encargos principais, como os juros.',
+        'STJ, Tema 972, tese 2.3'));
+    }
+  }
+  if (s.sit === 'busca') {
+    out.push(tema('🚗', 'Busca e apreensão do veículo', 'prazo',
+      'Depois que a liminar é cumprida, a lei dá 5 dias para pagar a integralidade da dívida pendente e ter o veículo de volta, e 15 dias para a resposta. Guarde a data em que o carro foi apreendido.',
+      'Decreto-Lei 911/1969, art. 3º, §§ 1º a 3º'));
+  }
+  if (s.sit === 'judicial') {
+    out.push(tema('⚖️', 'Cobrança na Justiça', 'prazo',
+      'Se o banco entrou com execução, o prazo para os embargos do devedor é de 15 dias úteis, contados na forma da lei a partir da citação. Guarde a data em que recebeu o mandado ou a carta.',
+      'CPC, arts. 231 e 915'));
+  }
+  if (!out.length) {
+    out.push(tema('📄', 'Os documentos que respondem as perguntas', '',
+      'O contrato (ou a cédula), os aditivos e o extrato da operação desde a liberação. É neles que se conferem a taxa, o CET, os seguros e as tarifas.', 'CDC, art. 6º, III'));
+  }
+  $('temas').innerHTML = out.join('');
+  ir('res');
+}
+function resultado() {
+  if (s.tipo !== 'pronampe') return resultadoGeral();
+  const out = [], g = s.garantias;
+  const alem = g.filter(x => ['aval_terceiro', 'imovel', 'veiculo', 'recebiveis'].includes(x));
+  if (alem.length || g.includes('naosei')) {
+    out.push(tema('🔐', 'Garantia no Pronampe', alem.length ? 'ligado à sua resposta' : '',
+      `A lei do programa diz que "somente poderá ser exigida a garantia pessoal do proponente", no valor do empréstimo com os encargos, ou até 150% se a empresa tem menos de um ano. O Regulamento do FGO Pronampe repete a regra.${alem.length ? ' Você marcou: ' + alem.map(x => NOMES.garantias[x]).join(', ') + '. É um ponto para conferir na cédula com esse artigo ao lado.' : ' Vale localizar na cédula a cláusula de garantias.'}`,
+      'Lei 13.999/2020, art. 4º, § 2º (red. Lei 14.042/2020) · Regulamento FGO Pronampe, art. 5º, III'));
+  }
+  if (['atraso', 'atraso6', 'negado', 'judicial'].includes(s.situacao)) {
+    out.push(tema('🛡️', 'Fundo garantidor (FGO) e renegociação', s.situacao === 'atraso6' || s.situacao === 'judicial' ? 'ligado à sua resposta' : '',
+      'O FGO garante o banco, não a empresa. O banco só pode pedir a honra depois de 180 dias seguidos de atraso nas parcelas de capital e de tentar a cobrança fora da Justiça; depois dela, continua cobrando em nome próprio. Em contrapartida, a lei manda o banco adotar, após a honra, renegociação semelhante à dos créditos próprios, inclusive com a possibilidade de desconto. Pergunte ao banco, por escrito, se a operação foi honrada, e guarde a resposta.',
+      'Lei 13.999/2020, art. 5º, caput e § 9º (Lei 14.995/2024) · Regulamento FGO Pronampe, art. 21'));
+  }
+  if (s.situacao === 'judicial') {
+    out.push(tema('⚖️', 'Cobrança na Justiça', 'prazo',
+      'A cédula de crédito bancário é título executivo. Na execução, o prazo para os embargos do devedor é de 15 dias úteis, contados na forma da lei a partir da citação. Guarde a data em que recebeu o mandado ou a carta.',
+      'Lei 10.931/2004, art. 28 · CPC, arts. 231 e 915'));
+  }
+  if (s.banco === 'banrisul') {
+    out.push(tema('🗂️', 'Pronampe ou Pronampe Gaúcho', '',
+      'O Pronampe Gaúcho é programa do Estado, operado pelo Banrisul em 2024: subsídio de 40% na liberação, juros limitados a 1,35% ao mês, 60 meses (12 de carência e 48 parcelas) e IOF não financiável. As regras são outras; a cédula diz qual é o seu.',
+      'Decreto RS 57.722/2024, arts. 6º, § 3º, e 8º'));
+  }
+  if (precisaJanela() || s.situacao === 'quitar') {
+    const txt = s.fim
+      ? `Pela data que você informou (${s.dataContrato}), os 720 dias ${s.faltam > 0 ? `terminam em ${s.fim}: faltam ${s.faltam} dias` : `terminaram em ${s.fim}`}.`
+      : 'Se houve o desconto de 40%, confira a data da contratação na cédula e some 720 dias.';
+    out.push(tema('📆', 'Desconto de 40% e quitação antecipada', s.fim && s.faltam > 0 ? 'janela aberta' : '',
+      `Quem teve o desconto de 40% (municípios em calamidade, contratos de 23/05 a 30/12/2024) e liquida a operação em até 720 dias da contratação deve devolver o valor integral do desconto. ${txt}`,
+      'Portaria MF 843/2024 · Portaria MEMP 109/2024, art. 3º'));
+  }
+  if (!out.length) {
+    out.push(tema('📄', 'Os documentos que respondem as perguntas', '',
+      'Cédula de crédito bancário, todos os aditivos (prorrogações e renegociações) e o extrato da operação desde a liberação. É neles que se conferem a garantia, a taxa (o teto do programa é a Selic mais 6% ao ano) e o que foi cobrado na carência.',
+      'Lei 13.999/2020, art. 3º, I, "b" (red. Lei 14.161/2021)'));
+  }
+  $('temas').innerHTML = out.join('');
+  ir('res');
+}
+
+function enviar(e) {
+  e.preventDefault();
+  const n = k => (NOMES[k] && NOMES[k][s[k]]) || 'N/I';
+  let msg = `*Dívida bancária — respostas*\n\n*Nome:* ${$('nome').value.trim()}\n*WhatsApp:* ${$('whats').value.trim()}\n*Cidade:* ${$('cidade').value.trim() || 'N/I'}\n*Horário:* ${$('horario').value || 'N/I'}\n\n• Contrato: ${n('tipo')}\n`;
+  if (s.tipo !== 'pronampe') {
+    msg += `• Pontos: ${s.pontos.map(x => NOMES.pontos[x]).join(', ')}\n• Situação: ${n('sit')}\n• Reclamou por escrito: ${n('reclamou')}\n`;
+    window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`, '_blank');
+    ir('obrigado');
+    return;
+  }
+  msg += `• Banco: ${n('banco')}\n• Contratação: ${n('quando')}\n`;
+  if (s.desconto) msg += `• Desconto de 40%: ${n('desconto')}\n`;
+  msg += `• Garantias: ${s.garantias.map(x => NOMES.garantias[x]).join(', ')}\n• Situação: ${n('situacao')}\n`;
+  if (s.fim) msg += `• Data da cédula: ${s.dataContrato} → 720 dias em ${s.fim}${s.faltam > 0 ? ` (faltam ${s.faltam})` : ' (já passou)'}\n`;
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`, '_blank');
+  ir('obrigado');
+}
+function reiniciar() { location.reload(); }
+
+// aviso do Pronampe Gaúcho só para quem marcou Banrisul
+document.querySelectorAll('#p1 .btn-opcao').forEach(b => b.addEventListener('click', () => { $('fbGaucho').style.display = s.banco === 'banrisul' ? 'block' : 'none'; }));
+</script>
+</body>
+</html>

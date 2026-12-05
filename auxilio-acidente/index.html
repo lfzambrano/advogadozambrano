@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=ai-legible&utm_source=comment&utm_medium=referral&utm_id=75ade0fa-c46d-4308-8a42-1d5ffa250c36
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="hosting-provider" content="Netlify">
+<meta name="netlify-deploy" content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=75ade0fa-c46d-4308-8a42-1d5ffa250c36">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auxílio-Acidente | Leandro Zambrano Advogado</title>
+  <meta name="description" content="Informações sobre o auxílio-acidente do INSS e um roteiro de perguntas para organizar o seu caso antes de falar com o escritório.">
+  <style>
+    /* ===== VARIÁVEIS ===== */
+    :root {
+      --bg: #faf8f3;
+      --card: #ffffff;
+      --ink: #1d2226;
+      --muted: #575c63;
+      --line: #e4ded1;
+      --blue: #1d2226;
+      --blue2: #3a4047;
+      --green: #7a6230;
+      --green2: #b89a57;
+      --soft: #f3efe6;
+      --greenbg: #f4ecd9;
+      --yellow: #b47d0a;
+      --yellowbg: #fff8e1;
+      --red: #b13a2e;
+      --redbg: #fde8e5;
+      --shadow: 0 20px 50px rgba(29, 34, 38, 0.12);
+      --radius: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 10% 0%, rgba(29, 34, 38, 0.06), transparent 40rem), linear-gradient(145deg, #fdfcf8, var(--bg));
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px 0 30px;
+    }
+    .wrap {
+      width: min(680px, calc(100% - 24px));
+      margin: auto;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      text-align: center;
+      padding: 16px 16px 12px;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .header .logo {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+    .header .logo span { color: var(--green); }
+    .header .oab {
+      font-size: .65rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .header .badge {
+      display: inline-block;
+      background: var(--greenbg);
+      color: var(--green);
+      font-size: .6rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 20px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding: 28px 20px 20px;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .hero .icon { font-size: 2.8rem; margin-bottom: 6px; }
+    .hero h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+    }
+    .hero h1 .highlight { color: var(--green); }
+    .hero .sub {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 6px;
+    }
+    .hero .disclaimer {
+      font-size: .72rem;
+      color: var(--muted);
+      background: var(--soft);
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== PROGRESS ===== */
+    .progress-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 14px;
+      padding: 0 4px;
+    }
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .6rem;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0.4;
+      transition: var(--transition);
+    }
+    .progress-step.active { opacity: 1; color: var(--blue); }
+    .progress-step .num {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: var(--line);
+      color: #fff;
+      font-weight: 700;
+      font-size: .6rem;
+    }
+    .progress-step.active .num { background: var(--blue); }
+    .progress-step.done .num { background: var(--green); }
+    .progress-line {
+      flex: 1;
+      height: 3px;
+      background: var(--line);
+      border-radius: 3px;
+      min-width: 12px;
+    }
+    .progress-line.done { background: var(--green); }
+    .progress-line.active { background: var(--blue); }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      margin-top: 0;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .card.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+    .card .sub {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-bottom: 16px;
+    }
+    .card .step-indicator {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    /* ===== PERGUNTAS ===== */
+    .pergunta {
+      margin-bottom: 6px;
+    }
+    .pergunta .texto {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+    }
+    .opcoes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opcoes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-opcao {
+      padding: 14px 18px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fffdf9;
+      font: inherit;
+      font-weight: 600;
+      font-size: .92rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .btn-opcao:hover {
+      border-color: var(--blue);
+      background: var(--soft);
+      transform: translateY(-1px);
+    }
+    .btn-opcao .emoji { font-size: 1.2rem; }
+    .btn-opcao .tag {
+      font-size: .6rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .btn-opcao .tag.high { background: var(--greenbg); color: var(--green); }
+    .btn-opcao .tag.low { background: var(--yellowbg); color: var(--yellow); }
+
+    /* ===== MENSAGEM DE FEEDBACK ===== */
+    .feedback {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border-left: 4px solid var(--blue);
+      background: var(--soft);
+      font-size: .9rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback .title { font-weight: 700; }
+    .feedback .title.verde { color: var(--green); }
+    .feedback .title.amarelo { color: var(--yellow); }
+    .feedback .title.vermelho { color: var(--red); }
+
+    /* ===== MÚLTIPLAS OPÇÕES ===== */
+    .opcoes-multi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .btn-multi {
+      padding: 10px 14px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf9;
+      font: inherit;
+      font-weight: 500;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-multi:hover { border-color: var(--blue); background: var(--soft); }
+    .btn-multi.selected {
+      border-color: var(--green);
+      background: var(--greenbg);
+    }
+    .btn-multi .check {
+      display: none;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .btn-multi.selected .check { display: inline; }
+
+    /* ===== BOTÕES ===== */
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 13px 28px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 700;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(29, 34, 38, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--blue);
+      border: 1px solid var(--line);
+    }
+    .btn-secondary:hover { background: #ece7dc; }
+    .btn-success {
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(184, 154, 87, 0.25);
+    }
+    .btn-success:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-whatsapp:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    /* ===== FORMULÁRIO ===== */
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: .85rem;
+      margin-bottom: 4px;
+    }
+    .form-group label .required { color: var(--red); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font: inherit;
+      font-size: 1rem;
+      background: #fffdf9;
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--blue2);
+      box-shadow: 0 0 0 4px rgba(29, 34, 38, 0.10);
+    }
+    .form-group textarea { min-height: 70px; resize: vertical; }
+    .form-group .hint {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ===== CHECKBOX ===== */
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checkbox-group label {
+      font-size: .85rem;
+      cursor: pointer;
+    }
+    .checkbox-group label a { color: var(--blue); }
+
+    /* ===== TELA DE AGRADECIMENTO ===== */
+    .thank-you {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .thank-you .icon { font-size: 3.5rem; margin-bottom: 8px; }
+    .thank-you h2 { font-size: 1.4rem; }
+    .thank-you p { color: var(--muted); max-width: 420px; margin: 6px auto; }
+    .thank-you .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .thank-you .divider::before,
+    .thank-you .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .thank-you .divider span {
+      font-size: .75rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .btn-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .btn-cta-group .btn {
+      flex: 1;
+      min-width: auto;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 16px); }
+      .card { padding: 16px; }
+      .opcoes-grid { grid-template-columns: 1fr; }
+      .opcoes-multi { grid-template-columns: 1fr; }
+      .btn-group { flex-direction: column; }
+      .btn { min-width: auto; }
+      .hero { padding: 20px 14px; }
+      .progress-step span { display: none; }
+      .btn-opcao { font-size: .85rem; padding: 12px 14px; }
+    }
+    @media (max-width: 400px) {
+      .header .logo { font-size: .9rem; }
+      .hero h1 { font-size: 1.2rem; }
+      .card h2 { font-size: 1.05rem; }
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+  
+    /* PADRAO-SITE (padrao_site.py, 17/11/2026) */
+    body { font-family: 'Source Sans 3', 'Segoe UI', sans-serif; }
+    h1, h2, .header .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: 0; }
+    .btn-success, button.calc { background: #b89a57; color: #1d2226; }
+    .btn-success:hover { background: #cbb075; }
+    ::selection { background: #b89a57; color: #1d2226; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="canonical" href="https://advogadozambrano.com.br/auxilio-acidente/">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">⚖️ Leandro Zambrano <span>Advogado</span></div>
+    <div class="oab">OAB/RS 40.534</div>
+    <div class="badge">Informação sobre auxílio-acidente</div>
+  </header>
+
+  <!-- ===== HERO / TELA INICIAL ===== -->
+  <section class="hero" id="telaInicial">
+    <div class="icon">🩺</div>
+    <h1>Você sofreu um acidente e ficou com <span class="highlight">alguma sequela?</span></h1>
+    <p class="sub">O <strong>auxílio-acidente</strong> é o benefício do INSS para quem ficou com sequela que reduz a capacidade de trabalho. As perguntas abaixo ajudam a organizar as informações do seu caso. No final, se quiser, você pode enviá-las ao escritório.</p>
+    <button class="btn btn-success" onclick="iniciarFunil()" style="margin-top:14px; width:100%; max-width:320px;">
+      Começar as perguntas
+    </button>
+    <div class="disclaimer">
+      ⚠️ A análise inicial não garante a concessão de benefício. Cada caso depende de documentos, perícia e avaliação jurídica.
+    </div>
+  </section>
+
+  <!-- ===== PROGRESS ===== -->
+  <div class="progress-wrap" id="progressBar" style="display:none;">
+    <div class="progress-step active" data-step="1"><span class="num">1</span> <span>Acidente</span></div>
+    <div class="progress-line active"></div>
+    <div class="progress-step" data-step="2"><span class="num">2</span> <span>Vínculo</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="3"><span class="num">3</span> <span>Documentos</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="4"><span class="num">4</span> <span>Sequelas</span></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" data-step="5"><span class="num">5</span> <span>Contato</span></div>
+  </div>
+
+  <!-- ===== CARD PERGUNTA 1 ===== -->
+  <div class="card" id="pergunta1">
+    <div class="step-indicator">Pergunta 1 de 7</div>
+    <h2>Você sofreu acidente, doença ocupacional ou lesão que deixou alguma limitação?</h2>
+    <div class="sub">Selecione a opção que melhor descreve sua situação.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responderPergunta(1, 'sim')"><span class="emoji">✅</span> Sim</button>
+      <button class="btn-opcao" onclick="responderPergunta(1, 'nao')"><span class="emoji">❌</span> Não</button>
+      <button class="btn-opcao" onclick="responderPergunta(1, 'incerteza')"><span class="emoji">🤔</span> Não tenho certeza</button>
+    </div>
+    <div class="feedback" id="feedback1"></div>
+    <div class="btn-group" style="margin-top:10px;">
+      <button class="btn btn-secondary" onclick="voltarPergunta(1)" style="display:none;" id="voltar1">← Voltar</button>
+    </div>
+  </div>
+
+  <!-- ===== CARD PERGUNTA 2 ===== -->
+  <div class="card" id="pergunta2">
+    <div class="step-indicator">Pergunta 2 de 7</div>
+    <h2>O acidente aconteceu enquanto você trabalhava ou em razão do trabalho?</h2>
+    <div class="sub">Isso ajuda a entender se o caso pode ser relacionado à atividade laboral.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responderPergunta(2, 'trabalho')"><span class="emoji">🏭</span> Sim, durante o trabalho</button>
+      <button class="btn-opcao" onclick="responderPergunta(2, 'trajeto')"><span class="emoji">🚗</span> Sim, no caminho para o trabalho ou para casa</button>
+      <button class="btn-opcao" onclick="responderPergunta(2, 'fora')"><span class="emoji">🏠</span> Não, aconteceu fora do trabalho</button>
+      <button class="btn-opcao" onclick="responderPergunta(2, 'nao_sei')"><span class="emoji">❓</span> Não sei informar</button>
+    </div>
+    <div class="btn-group" style="margin-top:10px;">
+      <button class="btn btn-secondary" onclick="voltarPergunta(2)">← Voltar</button>
+    </div>
+  </div>
+
+  <!-- ===== CARD PERGUNTA 3 ===== -->
+  <div class="card" id="pergunta3">
+    <div class="step-indicator">Pergunta 3 de 7</div>
+    <h2>Na época do acidente, você estava vinculado ao INSS?</h2>
+    <div class="sub">O auxílio-acidente exige qualidade de segurado do INSS.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responderPergunta(3, 'clt')"><span class="emoji">📄</span> Trabalhava com carteira assinada</button>
+      <button class="btn-opcao" onclick="responderPergunta(3, 'autonomo')"><span class="emoji">👨‍💼</span> Era autônomo ou contribuía para o INSS</button>
+      <button class="btn-opcao" onclick="responderPergunta(3, 'desempregado')"><span class="emoji">📅</span> Estava desempregado, mas já tinha contribuído</button>
+      <button class="btn-opcao" onclick="responderPergunta(3, 'nunca')"><span class="emoji">🚫</span> Nunca contribuí para o INSS</button>
+      <button class="btn-opcao" onclick="responderPergunta(3, 'nao_sei')"><span class="emoji">❓</span> Não sei</button>
+    </div>
+    <div class="btn-group" style="margin-top:10px;">
+      <button class="btn btn-secondary" onclick="voltarPergunta(3)">← Voltar</button>
+    </div>
+  </div>
+
+  <!-- ===== CARD PERGUNTA 4 ===== -->
+  <div class="card" id="pergunta4">
+    <div class="step-indicator">Pergunta 4 de 7</div>
+    <h2>Você recebeu atendimento médico, foi ao hospital ou realizou exames?</h2>
+    <div class="sub">Documentos médicos são essenciais para análise do caso.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responderPergunta(4, 'sim')"><span class="emoji">🏥</span> Sim</button>
+      <button class="btn-opcao" onclick="responderPergunta(4, 'nao')"><span class="emoji">❌</span> Não</button>
+      <button class="btn-opcao" onclick="responderPergunta(4, 'nao_lembro')"><span class="emoji">🤔</span> Não lembro</button>
+    </div>
+    <div class="feedback" id="feedback4"></div>
+    <div class="btn-group" style="margin-top:10px;">
+      <button class="btn btn-secondary" onclick="voltarPergunta(4)">← Voltar</button>
+    </div>
+  </div>
+
+  <!-- ===== CARD PERGUNTA 5 (sub-pergunta documentos) ===== -->
+  <div class="card" id="pergunta5">
+    <div class="step-indicator">Pergunta 5 de 7</div>
+    <h2>Você ainda possui algum documento médico?</h2>
+    <div class="sub">Selecione os documentos que você tem disponíveis.</div>
+    <div class="opcoes-multi" id="documentosMulti">
+      <button class="btn-multi" data-value="atestados" onclick="toggleMulti(this)"><span class="check">✅</span> Atestados, laudos ou receitas</button>
+      <button class="btn-multi" data-value="exames" onclick="toggleMulti(this)"><span class="check">✅</span> Exames (raio-X, ressonância, tomografia)</button>
+      <button class="btn-multi" data-value="prontuario" onclick="toggleMulti(this)"><span class="check">✅</span> Prontuário ou relatório de atendimento</button>
+      <button class="btn-multi" data-value="nenhum" onclick="toggleMulti(this)"><span class="check">✅</span> Não tenho, mas posso tentar obter</button>
+    </div>
+    <div class="btn-group" style="margin-top:10px;">
+      <button class="btn btn-secondary" onclick="voltarPergunta(5)">← Voltar</button>
+      <button class="btn btn-primary" onclick="proximaPergunta(6)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ===== CARD PERGUNTA 6 (afastamento) ===== -->
+  <div class="card" id="pergunta6">
+    <div class="step-indicator">Pergunta 6 de 7</div>
+    <h2>Após o acidente, você ficou afastado ou recebeu benefício do INSS?</h2>
+    <div class="sub">Isso ajuda a entender o histórico do caso.</div>
+    <div class="opcoes">
+      <button class="btn-opcao" onclick="responderPergunta(6, 'auxilio')"><span class="emoji">📋</span> Sim, recebi auxílio-doença</button>
+      <button class="btn-opcao" onclick="responderPergunta(6, 'acidentario')"><span class="emoji">⚠️</span> Sim, recebi benefício acidentário</button>
+      <button class="btn-opcao" onclick="responderPergunta(6, 'afastado_sem_beneficio')"><span class="emoji">🏠</span> Fiquei afastado, mas não recebi benefício</button>
+      <button class="btn-opcao" onclick="responderPergunta(6, 'nao_afastado')"><span class="emoji">✅</span> Não fiquei afastado</button>
+      <button class="btn-opcao" onclick="responderPergunta(6, 'nao_sei')"><span class="emoji">❓</span> Não sei informar</button>
+    </div>
+    <div class="btn-group" style="margin-top:10px;">
+      <button class="btn btn-secondary" onclick="voltarPergunta(6)">← Voltar</button>
+    </div>
+  </div>
+
+  <!-- ===== CARD PERGUNTA 7 (sequelas) ===== -->
+  <div class="card" id="pergunta7">
+    <div class="step-indicator">Pergunta 7 de 7</div>
+    <h2>Atualmente, você sente alguma sequela ou dificuldade decorrente do acidente?</h2>
+    <div class="sub">Selecione todas as opções que se aplicam.</div>
+    <div class="opcoes-multi" id="sequelasMulti">
+      <button class="btn-multi" data-value="dor" onclick="toggleMulti(this)"><span class="check">✅</span> Dor frequente</button>
+      <button class="btn-multi" data-value="forca" onclick="toggleMulti(this)"><span class="check">✅</span> Redução de força ou movimento</button>
+      <button class="btn-multi" data-value="funcao" onclick="toggleMulti(this)"><span class="check">✅</span> Dificuldade para exercer a mesma função</button>
+      <button class="btn-multi" data-value="esforco" onclick="toggleMulti(this)"><span class="check">✅</span> Necessidade de esforço maior para trabalhar</button>
+      <button class="btn-multi" data-value="permanente" onclick="toggleMulti(this)"><span class="check">✅</span> Cicatriz, perda funcional ou limitação permanente</button>
+      <button class="btn-multi" data-value="nenhuma" onclick="toggleMulti(this)"><span class="check">✅</span> Não sinto mais limitações</button>
+      <button class="btn-multi" data-value="outra" onclick="toggleMulti(this)"><span class="check">✅</span> Outra situação</button>
+    </div>
+    <div class="btn-group" style="margin-top:10px;">
+      <button class="btn btn-secondary" onclick="voltarPergunta(7)">← Voltar</button>
+      <button class="btn btn-success" onclick="irParaContato()">Concluir</button>
+    </div>
+  </div>
+
+  <!-- ===== CARD CAPTURA DE CONTATO ===== -->
+  <div class="card" id="cardContato">
+    <h2>Enviar as informações ao escritório</h2>
+    <p class="sub">Se quiser, preencha seus dados. As respostas serão encaminhadas ao escritório pelo WhatsApp.</p>
+
+    <form id="formContato" onsubmit="enviarFormulario(event)">
+      <div class="form-group">
+        <label>Nome completo <span class="required">*</span></label>
+        <input type="text" id="nomeCompleto" required placeholder="Seu nome completo">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp <span class="required">*</span></label>
+        <input type="tel" id="whatsapp" required placeholder="(51) 9 9999-9999">
+        <div class="hint">Inclua o DDD. Este será o canal principal de contato.</div>
+      </div>
+      <div class="form-group">
+        <label>Melhor horário para contato</label>
+        <select id="melhorHorario">
+          <option value="">Selecione</option>
+          <option value="manha">Manhã (8h-12h)</option>
+          <option value="tarde">Tarde (13h-18h)</option>
+          <option value="noite">Noite (18h-21h)</option>
+          <option value="qualquer">Qualquer horário</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Descrição breve do acidente (opcional)</label>
+        <textarea id="descricao" placeholder="Descreva resumidamente o que aconteceu, quando e quais as sequelas que ficaram..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Documentos médicos</label>
+        <div class="hint">Laudos, exames e atestados podem ser enviados depois, na própria conversa do WhatsApp.</div>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="consentimento" required>
+        <label for="consentimento">
+          Autorizo o contato por WhatsApp e telefone e o tratamento das informações de saúde que eu enviar, para análise do meu caso, conforme a
+          <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-success" style="width:100%;">
+        Enviar pelo WhatsApp
+      </button>
+    </form>
+
+    <!-- DIVIDER -->
+    <div class="thank-you" style="margin-top:16px; padding-top:16px; border-top:1px solid var(--line);">
+      <div class="divider"><span>ou fale diretamente</span></div>
+      <a href="https://wa.me/5551993986391?text=Olá! Gostaria de saber mais sobre auxílio-acidente." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+        💬 Falar pelo WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== CARD AGRADECIMENTO ===== -->
+  <div class="card" id="cardAgradecimento">
+    <div class="thank-you">
+      <div class="icon">✅</div>
+      <h2>Recebemos suas informações!</h2>
+      <p>O escritório poderá entrar em contato para entender melhor o seu caso.</p>
+
+      <div style="margin-top:16px; padding:16px; background:var(--soft); border-radius:12px;">
+        <p style="font-weight:600; margin-bottom:10px;">Se preferir, fale diretamente:</p>
+        <div class="btn-cta-group">
+          <a href="https://wa.me/5551993986391?text=Olá! Acabei de preencher a triagem sobre possível auxílio-acidente e gostaria de saber mais." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Falar pelo WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" onclick="reiniciar()" style="margin-top:12px; width:100%; max-width:200px;">
+        🔄 Nova verificação
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer style="text-align:center; margin-top:16px; padding:14px; font-size:.7rem; color:var(--muted);">
+    <p>Leandro Zambrano Advogado • OAB/RS 40.534</p>
+    <p>Conteúdo informativo. Não constitui consultoria jurídica nem cria relação advogado-cliente. A análise não garante a concessão de benefício.</p>
+  </footer>
+</div>
+
+<script>
+  "use strict";
+
+  // ===== CONFIGURAÇÕES =====
+  const CONFIG = {
+    whatsapp: '5551993986391',
+    escritorio: 'Leandro Zambrano Advogado OAB/RS 40.534'
+  };
+
+  // ===== ESTADO =====
+  const state = {
+    passo: 0,
+    respostas: {},
+    documentosSelecionados: [],
+    sequelasSelecionadas: [],
+    prioridade: 0,
+    pontuacao: 0
+  };
+
+  // ===== DOM REFS =====
+  const $ = id => document.getElementById(id);
+  const telaInicial = $('telaInicial');
+  const progressBar = $('progressBar');
+
+  // ===== FUNÇÕES DE NAVEGAÇÃO =====
+  function mostrarTela(id) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    if (id) $(id).classList.add('active');
+    atualizarProgresso();
+  }
+
+  function atualizarProgresso() {
+    const passo = state.passo;
+    document.querySelectorAll('.progress-step').forEach(s => {
+      const step = parseInt(s.dataset.step);
+      s.classList.remove('active', 'done');
+      if (step === passo) s.classList.add('active');
+      else if (step < passo) s.classList.add('done');
+    });
+    document.querySelectorAll('.progress-line').forEach((l, i) => {
+      l.classList.remove('active', 'done');
+      if (i < passo - 1) l.classList.add('done');
+      else if (i === passo - 1) l.classList.add('active');
+    });
+  }
+
+  function iniciarFunil() {
+    telaInicial.style.display = 'none';
+    progressBar.style.display = 'flex';
+    state.passo = 1;
+    mostrarTela('pergunta1');
+  }
+
+  // ===== PERGUNTAS =====
+  function responderPergunta(num, valor) {
+    state.respostas['p' + num] = valor;
+    state.pontuacao += calcularPontuacao(num, valor);
+
+    // Feedback para perguntas específicas
+    if (num === 1 && valor === 'nao') {
+      const fb = $('feedback1');
+      fb.className = 'feedback show';
+      fb.innerHTML = `
+        <div class="title amarelo">⚠️ Atenção</div>
+        <p>O auxílio-acidente normalmente exige a existência de sequela ou redução da capacidade para o trabalho. Mesmo assim, você pode enviar as informações ao escritório.</p>
+      `;
+      setTimeout(() => { fb.classList.remove('show'); proximaPergunta(2); }, 2500);
+      return;
+    }
+    if (num === 1) {
+      $('feedback1').classList.remove('show');
+    }
+
+    if (num === 4 && valor === 'nao') {
+      const fb = $('feedback4');
+      fb.className = 'feedback show';
+      fb.innerHTML = `
+        <div class="title amarelo">📌 Importante</div>
+        <p>Documentos médicos são fundamentais para comprovar o acidente e as sequelas. O escritório pode orientar como obtê-los.</p>
+      `;
+      setTimeout(() => { fb.classList.remove('show'); proximaPergunta(5); }, 2500);
+      return;
+    }
+    if (num === 4) {
+      $('feedback4').classList.remove('show');
+    }
+
+    proximaPergunta(num + 1);
+  }
+
+  function calcularPontuacao(num, valor) {
+    const pontos = {
+      'p1': { 'sim': 3, 'incerteza': 1, 'nao': 0 },
+      'p2': { 'trabalho': 3, 'trajeto': 2, 'fora': 1, 'nao_sei': 0 },
+      'p3': { 'clt': 3, 'autonomo': 3, 'desempregado': 2, 'nunca': 0, 'nao_sei': 0 },
+      'p4': { 'sim': 2, 'nao': 0, 'nao_lembro': 0 },
+      'p6': { 'auxilio': 3, 'acidentario': 3, 'afastado_sem_beneficio': 2, 'nao_afastado': 0, 'nao_sei': 0 }
+    };
+    return (pontos['p' + num] && pontos['p' + num][valor]) || 0;
+  }
+
+  function proximaPergunta(num) {
+    state.passo = num;
+    const perguntas = ['pergunta1', 'pergunta2', 'pergunta3', 'pergunta4', 'pergunta5', 'pergunta6', 'pergunta7'];
+    if (num <= perguntas.length) {
+      mostrarTela(perguntas[num - 1]);
+    } else {
+      irParaContato();
+    }
+  }
+
+  function voltarPergunta(num) {
+    state.passo = num - 1;
+    const perguntas = ['pergunta1', 'pergunta2', 'pergunta3', 'pergunta4', 'pergunta5', 'pergunta6', 'pergunta7'];
+    if (num - 1 >= 1) {
+      mostrarTela(perguntas[num - 2]);
+    } else {
+      telaInicial.style.display = 'block';
+      progressBar.style.display = 'none';
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    }
+  }
+
+  // ===== MÚLTIPLAS OPÇÕES =====
+  function toggleMulti(el) {
+    el.classList.toggle('selected');
+    const container = el.closest('.opcoes-multi');
+    if (!container) return;
+
+    const selected = container.querySelectorAll('.btn-multi.selected');
+    const values = Array.from(selected).map(b => b.dataset.value);
+
+    if (container.id === 'documentosMulti') {
+      state.documentosSelecionados = values;
+    } else if (container.id === 'sequelasMulti') {
+      state.sequelasSelecionadas = values;
+    }
+  }
+
+  function getSelecionados(containerId) {
+    const container = $(containerId);
+    if (!container) return [];
+    return Array.from(container.querySelectorAll('.btn-multi.selected')).map(b => b.dataset.value);
+  }
+
+  // ===== CONTATO =====
+  function irParaContato() {
+    state.sequelasSelecionadas = getSelecionados('sequelasMulti');
+    state.documentosSelecionados = getSelecionados('documentosMulti');
+    calcularPrioridade();
+    state.passo = 8;
+    mostrarTela('cardContato');
+  }
+
+  function calcularPrioridade() {
+    let score = state.pontuacao;
+    if (state.documentosSelecionados.length >= 2) score += 2;
+    else if (state.documentosSelecionados.length >= 1) score += 1;
+    if (state.sequelasSelecionadas.length >= 3) score += 2;
+    else if (state.sequelasSelecionadas.length >= 1) score += 1;
+    if (state.sequelasSelecionadas.includes('permanente')) score += 1;
+    state.pontuacao = score;
+    state.prioridade = score >= 8 ? 1 : (score >= 4 ? 2 : 3);
+  }
+
+  function getPrioridadeTexto() {
+    const map = {
+      1: '🔴 Prioritário - análise urgente',
+      2: '🟡 Para análise',
+      3: '🟢 Baixa aderência - verificar manualmente'
+    };
+    return map[state.prioridade] || '🟡 Para análise';
+  }
+
+  // ===== FORMULÁRIO =====
+  function enviarFormulario(e) {
+    e.preventDefault();
+
+    const nome = $('nomeCompleto').value.trim();
+    const whatsapp = $('whatsapp').value.trim();
+    const horario = $('melhorHorario').value;
+    const descricao = $('descricao').value.trim();
+
+    if (!nome || !whatsapp) {
+      alert('Preencha nome e WhatsApp.');
+      return;
+    }
+
+    const respostas = state.respostas;
+    const documentos = state.documentosSelecionados.join(', ') || 'Não informado';
+    const sequelas = state.sequelasSelecionadas.join(', ') || 'Não informado';
+
+    const msg = `📋 *Nova triagem - Auxílio-Acidente*
+
+👤 *Nome:* ${nome}
+📱 *WhatsApp:* ${whatsapp}
+⏰ *Horário:* ${horario || 'Não informado'}
+
+📌 *Respostas:*
+• Acidente/lesão: ${respostas.p1 || 'N/I'}
+• Relação com trabalho: ${respostas.p2 || 'N/I'}
+• Vínculo com INSS: ${respostas.p3 || 'N/I'}
+• Atendimento médico: ${respostas.p4 || 'N/I'}
+• Afastamento/benefício: ${respostas.p6 || 'N/I'}
+
+📁 *Documentos:* ${documentos}
+🩺 *Sequelas:* ${sequelas}
+
+📝 *Descrição:* ${descricao || 'Não informado'}`;
+
+    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+    mostrarTela('cardAgradecimento');
+
+    console.log('=== TRIAGEM AUXÍLIO-ACIDENTE ===');
+    console.log('Nome:', nome);
+    console.log('WhatsApp:', whatsapp);
+    console.log('Prioridade:', getPrioridadeTexto());
+    console.log('Pontuação:', state.pontuacao);
+    console.log('===============================');
+  }
+
+  // ===== REINICIAR =====
+  function reiniciar() {
+    Object.keys(state).forEach(k => {
+      if (k === 'passo') state.passo = 0;
+      else if (k === 'respostas') state.respostas = {};
+      else if (k === 'documentosSelecionados') state.documentosSelecionados = [];
+      else if (k === 'sequelasSelecionadas') state.sequelasSelecionadas = [];
+      else if (k === 'pontuacao') state.pontuacao = 0;
+      else if (k === 'prioridade') state.prioridade = 0;
+    });
+    document.querySelectorAll('.btn-multi').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('.feedback').forEach(f => f.classList.remove('show'));
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    telaInicial.style.display = 'block';
+    progressBar.style.display = 'none';
+    document.getElementById('formContato').reset();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  console.log('✅ Funil Auxílio-Acidente carregado');
+  console.log(`📞 WhatsApp: ${CONFIG.whatsapp}`);
+  console.log(`⚖️ ${CONFIG.escritorio}`);
+</script>
+</body>
+</html>
