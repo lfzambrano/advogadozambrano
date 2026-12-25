@@ -40,10 +40,10 @@
     .sabia h2 { font-size: 1rem; text-align: center; margin-bottom: 4px; }
     .sabia .hint { font-size: .75rem; color: var(--muted); text-align: center; margin-bottom: 12px; }
     .flips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .flip { perspective: 900px; height: 200px; cursor: pointer; border: 0; background: none; font: inherit; color: inherit; padding: 0; }
-    .flip .inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+    .flip { display: grid; perspective: 900px; cursor: pointer; border: 0; background: none; font: inherit; color: inherit; padding: 0; }
+    .flip .inner { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-height: 200px; transition: transform .6s; transform-style: preserve-3d; }
     .flip.on .inner { transform: rotateY(180deg); }
-    .flip .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid var(--line); }
+    .flip .face { grid-area: 1 / 1; overflow-wrap: break-word; backface-visibility: hidden; border-radius: 14px; padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid var(--line); }
     .flip .front { background: linear-gradient(160deg, var(--blue), var(--blue2)); color: #fff; }
     .flip .front .n { font-size: 1.6rem; font-weight: 800; line-height: 1.05; margin-bottom: 6px; }
     .flip .front .t { font-size: .78rem; opacity: .9; }
@@ -135,7 +135,7 @@
       .hero { padding: 20px 14px; }
       .progress-step span:not(.num) { display: none; }
       .flips { grid-template-columns: 1fr; }
-      .flip { height: 136px; }
+      .flip .inner { min-height: 136px; }
     }
   
     /* PADRAO-SITE (padrao_site.py, 17/11/2026) */
